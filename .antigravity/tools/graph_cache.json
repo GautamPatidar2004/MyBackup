@@ -1,0 +1,1261 @@
+{
+  "nodes": {
+    "ai-enhanced-developer-experience\\test_sdk.py::test_sdk_integration": {
+      "id": "ai-enhanced-developer-experience\\test_sdk.py::test_sdk_integration",
+      "name": "test_sdk_integration",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\test_sdk.py",
+      "lang": "python",
+      "line": 3
+    },
+    "ai-enhanced-developer-experience\\backend\\main.py::log_requests": {
+      "id": "ai-enhanced-developer-experience\\backend\\main.py::log_requests",
+      "name": "log_requests",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\main.py",
+      "lang": "python",
+      "line": 29
+    },
+    "ai-enhanced-developer-experience\\backend\\main.py::ChatRequest": {
+      "id": "ai-enhanced-developer-experience\\backend\\main.py::ChatRequest",
+      "name": "ChatRequest",
+      "type": "class_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\main.py",
+      "lang": "python",
+      "line": 44
+    },
+    "ai-enhanced-developer-experience\\backend\\main.py::CreateChatRequest": {
+      "id": "ai-enhanced-developer-experience\\backend\\main.py::CreateChatRequest",
+      "name": "CreateChatRequest",
+      "type": "class_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\main.py",
+      "lang": "python",
+      "line": 49
+    },
+    "ai-enhanced-developer-experience\\backend\\main.py::UserAuthRequest": {
+      "id": "ai-enhanced-developer-experience\\backend\\main.py::UserAuthRequest",
+      "name": "UserAuthRequest",
+      "type": "class_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\main.py",
+      "lang": "python",
+      "line": 55
+    },
+    "ai-enhanced-developer-experience\\backend\\main.py::UserProfileUpdateRequest": {
+      "id": "ai-enhanced-developer-experience\\backend\\main.py::UserProfileUpdateRequest",
+      "name": "UserProfileUpdateRequest",
+      "type": "class_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\main.py",
+      "lang": "python",
+      "line": 61
+    },
+    "ai-enhanced-developer-experience\\backend\\main.py::RepoRequest": {
+      "id": "ai-enhanced-developer-experience\\backend\\main.py::RepoRequest",
+      "name": "RepoRequest",
+      "type": "class_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\main.py",
+      "lang": "python",
+      "line": 65
+    },
+    "ai-enhanced-developer-experience\\backend\\main.py::get_db_connection": {
+      "id": "ai-enhanced-developer-experience\\backend\\main.py::get_db_connection",
+      "name": "get_db_connection",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\main.py",
+      "lang": "python",
+      "line": 75
+    },
+    "ai-enhanced-developer-experience\\backend\\main.py::init_db": {
+      "id": "ai-enhanced-developer-experience\\backend\\main.py::init_db",
+      "name": "init_db",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\main.py",
+      "lang": "python",
+      "line": 80
+    },
+    "ai-enhanced-developer-experience\\backend\\main.py::startup_event": {
+      "id": "ai-enhanced-developer-experience\\backend\\main.py::startup_event",
+      "name": "startup_event",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\main.py",
+      "lang": "python",
+      "line": 131
+    },
+    "ai-enhanced-developer-experience\\backend\\main.py::read_root": {
+      "id": "ai-enhanced-developer-experience\\backend\\main.py::read_root",
+      "name": "read_root",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\main.py",
+      "lang": "python",
+      "line": 135
+    },
+    "ai-enhanced-developer-experience\\backend\\main.py::health_check": {
+      "id": "ai-enhanced-developer-experience\\backend\\main.py::health_check",
+      "name": "health_check",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\main.py",
+      "lang": "python",
+      "line": 139
+    },
+    "ai-enhanced-developer-experience\\backend\\main.py::register_user": {
+      "id": "ai-enhanced-developer-experience\\backend\\main.py::register_user",
+      "name": "register_user",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\main.py",
+      "lang": "python",
+      "line": 144
+    },
+    "ai-enhanced-developer-experience\\backend\\main.py::login_user": {
+      "id": "ai-enhanced-developer-experience\\backend\\main.py::login_user",
+      "name": "login_user",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\main.py",
+      "lang": "python",
+      "line": 161
+    },
+    "ai-enhanced-developer-experience\\backend\\main.py::update_user_profile": {
+      "id": "ai-enhanced-developer-experience\\backend\\main.py::update_user_profile",
+      "name": "update_user_profile",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\main.py",
+      "lang": "python",
+      "line": 178
+    },
+    "ai-enhanced-developer-experience\\backend\\main.py::clone_and_ingest_repo": {
+      "id": "ai-enhanced-developer-experience\\backend\\main.py::clone_and_ingest_repo",
+      "name": "clone_and_ingest_repo",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\main.py",
+      "lang": "python",
+      "line": 190
+    },
+    "ai-enhanced-developer-experience\\backend\\main.py::add_repo": {
+      "id": "ai-enhanced-developer-experience\\backend\\main.py::add_repo",
+      "name": "add_repo",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\main.py",
+      "lang": "python",
+      "line": 210
+    },
+    "ai-enhanced-developer-experience\\backend\\main.py::get_user_repos": {
+      "id": "ai-enhanced-developer-experience\\backend\\main.py::get_user_repos",
+      "name": "get_user_repos",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\main.py",
+      "lang": "python",
+      "line": 224
+    },
+    "ai-enhanced-developer-experience\\backend\\main.py::get_chats": {
+      "id": "ai-enhanced-developer-experience\\backend\\main.py::get_chats",
+      "name": "get_chats",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\main.py",
+      "lang": "python",
+      "line": 235
+    },
+    "ai-enhanced-developer-experience\\backend\\main.py::create_chat": {
+      "id": "ai-enhanced-developer-experience\\backend\\main.py::create_chat",
+      "name": "create_chat",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\main.py",
+      "lang": "python",
+      "line": 254
+    },
+    "ai-enhanced-developer-experience\\backend\\main.py::get_chat_messages": {
+      "id": "ai-enhanced-developer-experience\\backend\\main.py::get_chat_messages",
+      "name": "get_chat_messages",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\main.py",
+      "lang": "python",
+      "line": 267
+    },
+    "ai-enhanced-developer-experience\\backend\\main.py::save_message": {
+      "id": "ai-enhanced-developer-experience\\backend\\main.py::save_message",
+      "name": "save_message",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\main.py",
+      "lang": "python",
+      "line": 275
+    },
+    "ai-enhanced-developer-experience\\backend\\main.py::devops_generate": {
+      "id": "ai-enhanced-developer-experience\\backend\\main.py::devops_generate",
+      "name": "devops_generate",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\main.py",
+      "lang": "python",
+      "line": 287
+    },
+    "ai-enhanced-developer-experience\\backend\\main.py::onboarding_chat": {
+      "id": "ai-enhanced-developer-experience\\backend\\main.py::onboarding_chat",
+      "name": "onboarding_chat",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\main.py",
+      "lang": "python",
+      "line": 315
+    },
+    "ai-enhanced-developer-experience\\backend\\main.py::github_status": {
+      "id": "ai-enhanced-developer-experience\\backend\\main.py::github_status",
+      "name": "github_status",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\main.py",
+      "lang": "python",
+      "line": 349
+    },
+    "ai-enhanced-developer-experience\\backend\\test_agents.py::test_devops_agent": {
+      "id": "ai-enhanced-developer-experience\\backend\\test_agents.py::test_devops_agent",
+      "name": "test_devops_agent",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\test_agents.py",
+      "lang": "python",
+      "line": 10
+    },
+    "ai-enhanced-developer-experience\\backend\\test_agents.py::test_onboarding_agent": {
+      "id": "ai-enhanced-developer-experience\\backend\\test_agents.py::test_onboarding_agent",
+      "name": "test_onboarding_agent",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\test_agents.py",
+      "lang": "python",
+      "line": 21
+    },
+    "ai-enhanced-developer-experience\\backend\\agents\\devops_agent.py::DevOpsAgent": {
+      "id": "ai-enhanced-developer-experience\\backend\\agents\\devops_agent.py::DevOpsAgent",
+      "name": "DevOpsAgent",
+      "type": "class_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\agents\\devops_agent.py",
+      "lang": "python",
+      "line": 14
+    },
+    "ai-enhanced-developer-experience\\backend\\agents\\devops_agent.py::__init__": {
+      "id": "ai-enhanced-developer-experience\\backend\\agents\\devops_agent.py::__init__",
+      "name": "__init__",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\agents\\devops_agent.py",
+      "lang": "python",
+      "line": 15
+    },
+    "ai-enhanced-developer-experience\\backend\\agents\\devops_agent.py::generate_infrastructure": {
+      "id": "ai-enhanced-developer-experience\\backend\\agents\\devops_agent.py::generate_infrastructure",
+      "name": "generate_infrastructure",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\agents\\devops_agent.py",
+      "lang": "python",
+      "line": 26
+    },
+    "ai-enhanced-developer-experience\\backend\\agents\\devops_agent.py::test_cmd": {
+      "id": "ai-enhanced-developer-experience\\backend\\agents\\devops_agent.py::test_cmd",
+      "name": "test_cmd",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\agents\\devops_agent.py",
+      "lang": "python",
+      "line": 33
+    },
+    "ai-enhanced-developer-experience\\backend\\agents\\onboarding_agent.py::OnboardingAgent": {
+      "id": "ai-enhanced-developer-experience\\backend\\agents\\onboarding_agent.py::OnboardingAgent",
+      "name": "OnboardingAgent",
+      "type": "class_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\agents\\onboarding_agent.py",
+      "lang": "python",
+      "line": 14
+    },
+    "ai-enhanced-developer-experience\\backend\\agents\\onboarding_agent.py::__init__": {
+      "id": "ai-enhanced-developer-experience\\backend\\agents\\onboarding_agent.py::__init__",
+      "name": "__init__",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\agents\\onboarding_agent.py",
+      "lang": "python",
+      "line": 15
+    },
+    "ai-enhanced-developer-experience\\backend\\agents\\onboarding_agent.py::get_vectorstore": {
+      "id": "ai-enhanced-developer-experience\\backend\\agents\\onboarding_agent.py::get_vectorstore",
+      "name": "get_vectorstore",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\agents\\onboarding_agent.py",
+      "lang": "python",
+      "line": 24
+    },
+    "ai-enhanced-developer-experience\\backend\\agents\\onboarding_agent.py::ingest_codebase": {
+      "id": "ai-enhanced-developer-experience\\backend\\agents\\onboarding_agent.py::ingest_codebase",
+      "name": "ingest_codebase",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\agents\\onboarding_agent.py",
+      "lang": "python",
+      "line": 33
+    },
+    "ai-enhanced-developer-experience\\backend\\agents\\onboarding_agent.py::ask_question": {
+      "id": "ai-enhanced-developer-experience\\backend\\agents\\onboarding_agent.py::ask_question",
+      "name": "ask_question",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\agents\\onboarding_agent.py",
+      "lang": "python",
+      "line": 80
+    },
+    "ai-enhanced-developer-experience\\backend\\services\\github_service.py::GitHubService": {
+      "id": "ai-enhanced-developer-experience\\backend\\services\\github_service.py::GitHubService",
+      "name": "GitHubService",
+      "type": "class_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\services\\github_service.py",
+      "lang": "python",
+      "line": 9
+    },
+    "ai-enhanced-developer-experience\\backend\\services\\github_service.py::__init__": {
+      "id": "ai-enhanced-developer-experience\\backend\\services\\github_service.py::__init__",
+      "name": "__init__",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\services\\github_service.py",
+      "lang": "python",
+      "line": 10
+    },
+    "ai-enhanced-developer-experience\\backend\\services\\github_service.py::get_pull_requests": {
+      "id": "ai-enhanced-developer-experience\\backend\\services\\github_service.py::get_pull_requests",
+      "name": "get_pull_requests",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\services\\github_service.py",
+      "lang": "python",
+      "line": 19
+    },
+    "ai-enhanced-developer-experience\\backend\\services\\github_service.py::get_action_runs": {
+      "id": "ai-enhanced-developer-experience\\backend\\services\\github_service.py::get_action_runs",
+      "name": "get_action_runs",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\services\\github_service.py",
+      "lang": "python",
+      "line": 26
+    },
+    "ai-enhanced-developer-experience\\backend\\services\\github_service.py::get_failed_run_logs": {
+      "id": "ai-enhanced-developer-experience\\backend\\services\\github_service.py::get_failed_run_logs",
+      "name": "get_failed_run_logs",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\services\\github_service.py",
+      "lang": "python",
+      "line": 33
+    },
+    "ai-enhanced-developer-experience\\backend\\services\\sandbox_service.py::SandboxService": {
+      "id": "ai-enhanced-developer-experience\\backend\\services\\sandbox_service.py::SandboxService",
+      "name": "SandboxService",
+      "type": "class_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\services\\sandbox_service.py",
+      "lang": "python",
+      "line": 4
+    },
+    "ai-enhanced-developer-experience\\backend\\services\\sandbox_service.py::__init__": {
+      "id": "ai-enhanced-developer-experience\\backend\\services\\sandbox_service.py::__init__",
+      "name": "__init__",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\services\\sandbox_service.py",
+      "lang": "python",
+      "line": 5
+    },
+    "ai-enhanced-developer-experience\\backend\\services\\sandbox_service.py::execute_command": {
+      "id": "ai-enhanced-developer-experience\\backend\\services\\sandbox_service.py::execute_command",
+      "name": "execute_command",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\backend\\services\\sandbox_service.py",
+      "lang": "python",
+      "line": 9
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\app\\layout.tsx::RootLayout": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\app\\layout.tsx::RootLayout",
+      "name": "RootLayout",
+      "type": "function_declaration",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\app\\layout.tsx",
+      "lang": "js/ts",
+      "line": 23
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\app\\page.tsx::Dashboard": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\app\\page.tsx::Dashboard",
+      "name": "Dashboard",
+      "type": "function_declaration",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\app\\page.tsx",
+      "lang": "js/ts",
+      "line": 10
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\app\\page.tsx::handleCardClick": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\app\\page.tsx::handleCardClick",
+      "name": "handleCardClick",
+      "type": "variable_declarator",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\app\\page.tsx",
+      "lang": "js/ts",
+      "line": 38
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\app\\devops\\page.tsx::DevOpsPage": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\app\\devops\\page.tsx::DevOpsPage",
+      "name": "DevOpsPage",
+      "type": "function_declaration",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\app\\devops\\page.tsx",
+      "lang": "js/ts",
+      "line": 4
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\app\\login\\page.tsx::LoginPage": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\app\\login\\page.tsx::LoginPage",
+      "name": "LoginPage",
+      "type": "function_declaration",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\app\\login\\page.tsx",
+      "lang": "js/ts",
+      "line": 11
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\app\\login\\page.tsx::handleSubmit": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\app\\login\\page.tsx::handleSubmit",
+      "name": "handleSubmit",
+      "type": "variable_declarator",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\app\\login\\page.tsx",
+      "lang": "js/ts",
+      "line": 22
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\app\\monitoring\\page.tsx::MonitoringPage": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\app\\monitoring\\page.tsx::MonitoringPage",
+      "name": "MonitoringPage",
+      "type": "function_declaration",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\app\\monitoring\\page.tsx",
+      "lang": "js/ts",
+      "line": 24
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\app\\onboarding\\page.tsx::OnboardingPage": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\app\\onboarding\\page.tsx::OnboardingPage",
+      "name": "OnboardingPage",
+      "type": "function_declaration",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\app\\onboarding\\page.tsx",
+      "lang": "js/ts",
+      "line": 4
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\app\\profile\\page.tsx::ProfilePage": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\app\\profile\\page.tsx::ProfilePage",
+      "name": "ProfilePage",
+      "type": "function_declaration",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\app\\profile\\page.tsx",
+      "lang": "js/ts",
+      "line": 11
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\app\\profile\\page.tsx::handleSave": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\app\\profile\\page.tsx::handleSave",
+      "name": "handleSave",
+      "type": "variable_declarator",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\app\\profile\\page.tsx",
+      "lang": "js/ts",
+      "line": 30
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\app\\repositories\\page.tsx::RepositoriesPage": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\app\\repositories\\page.tsx::RepositoriesPage",
+      "name": "RepositoriesPage",
+      "type": "function_declaration",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\app\\repositories\\page.tsx",
+      "lang": "js/ts",
+      "line": 9
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\app\\repositories\\page.tsx::fetchRepos": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\app\\repositories\\page.tsx::fetchRepos",
+      "name": "fetchRepos",
+      "type": "variable_declarator",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\app\\repositories\\page.tsx",
+      "lang": "js/ts",
+      "line": 28
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\app\\repositories\\page.tsx::handleAddRepo": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\app\\repositories\\page.tsx::handleAddRepo",
+      "name": "handleAddRepo",
+      "type": "variable_declarator",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\app\\repositories\\page.tsx",
+      "lang": "js/ts",
+      "line": 44
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\components\\ChatInterface.tsx::ChatInterface": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\components\\ChatInterface.tsx::ChatInterface",
+      "name": "ChatInterface",
+      "type": "function_declaration",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\components\\ChatInterface.tsx",
+      "lang": "js/ts",
+      "line": 30
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\components\\ChatInterface.tsx::createNewChat": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\components\\ChatInterface.tsx::createNewChat",
+      "name": "createNewChat",
+      "type": "variable_declarator",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\components\\ChatInterface.tsx",
+      "lang": "js/ts",
+      "line": 64
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\components\\ChatInterface.tsx::sendMessage": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\components\\ChatInterface.tsx::sendMessage",
+      "name": "sendMessage",
+      "type": "variable_declarator",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\components\\ChatInterface.tsx",
+      "lang": "js/ts",
+      "line": 87
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx::CodeBlock": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx::CodeBlock",
+      "name": "CodeBlock",
+      "type": "function_declaration",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx",
+      "lang": "js/ts",
+      "line": 15
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx::handleCopy": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx::handleCopy",
+      "name": "handleCopy",
+      "type": "variable_declarator",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx",
+      "lang": "js/ts",
+      "line": 18
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx::MarkdownMessage": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx::MarkdownMessage",
+      "name": "MarkdownMessage",
+      "type": "function_declaration",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx",
+      "lang": "js/ts",
+      "line": 89
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx::code": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx::code",
+      "name": "code",
+      "type": "method_definition",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx",
+      "lang": "js/ts",
+      "line": 99
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx::p": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx::p",
+      "name": "p",
+      "type": "method_definition",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx",
+      "lang": "js/ts",
+      "line": 122
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx::h1": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx::h1",
+      "name": "h1",
+      "type": "method_definition",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx",
+      "lang": "js/ts",
+      "line": 125
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx::h2": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx::h2",
+      "name": "h2",
+      "type": "method_definition",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx",
+      "lang": "js/ts",
+      "line": 128
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx::h3": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx::h3",
+      "name": "h3",
+      "type": "method_definition",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx",
+      "lang": "js/ts",
+      "line": 131
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx::ul": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx::ul",
+      "name": "ul",
+      "type": "method_definition",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx",
+      "lang": "js/ts",
+      "line": 134
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx::ol": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx::ol",
+      "name": "ol",
+      "type": "method_definition",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx",
+      "lang": "js/ts",
+      "line": 137
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx::li": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx::li",
+      "name": "li",
+      "type": "method_definition",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx",
+      "lang": "js/ts",
+      "line": 140
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx::blockquote": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx::blockquote",
+      "name": "blockquote",
+      "type": "method_definition",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx",
+      "lang": "js/ts",
+      "line": 143
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx::table": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx::table",
+      "name": "table",
+      "type": "method_definition",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx",
+      "lang": "js/ts",
+      "line": 150
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx::thead": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx::thead",
+      "name": "thead",
+      "type": "method_definition",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx",
+      "lang": "js/ts",
+      "line": 157
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx::tbody": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx::tbody",
+      "name": "tbody",
+      "type": "method_definition",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx",
+      "lang": "js/ts",
+      "line": 160
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx::tr": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx::tr",
+      "name": "tr",
+      "type": "method_definition",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx",
+      "lang": "js/ts",
+      "line": 163
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx::th": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx::th",
+      "name": "th",
+      "type": "method_definition",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx",
+      "lang": "js/ts",
+      "line": 166
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx::td": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx::td",
+      "name": "td",
+      "type": "method_definition",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx",
+      "lang": "js/ts",
+      "line": 169
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx::a": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx::a",
+      "name": "a",
+      "type": "method_definition",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx",
+      "lang": "js/ts",
+      "line": 172
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx::hr": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx::hr",
+      "name": "hr",
+      "type": "method_definition",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx",
+      "lang": "js/ts",
+      "line": 184
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\components\\Navbar.tsx::Navbar": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\components\\Navbar.tsx::Navbar",
+      "name": "Navbar",
+      "type": "function_declaration",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\components\\Navbar.tsx",
+      "lang": "js/ts",
+      "line": 9
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\components\\Snackbar.tsx::Snackbar": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\components\\Snackbar.tsx::Snackbar",
+      "name": "Snackbar",
+      "type": "function_declaration",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\components\\Snackbar.tsx",
+      "lang": "js/ts",
+      "line": 7
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\components\\ui\\button.tsx::Button": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\components\\ui\\button.tsx::Button",
+      "name": "Button",
+      "type": "function_declaration",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\components\\ui\\button.tsx",
+      "lang": "js/ts",
+      "line": 43
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\context\\AppContext.tsx::AppProvider": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\context\\AppContext.tsx::AppProvider",
+      "name": "AppProvider",
+      "type": "function_declaration",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\context\\AppContext.tsx",
+      "lang": "js/ts",
+      "line": 33
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\context\\AppContext.tsx::showSnackbar": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\context\\AppContext.tsx::showSnackbar",
+      "name": "showSnackbar",
+      "type": "variable_declarator",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\context\\AppContext.tsx",
+      "lang": "js/ts",
+      "line": 43
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\context\\AppContext.tsx::hideSnackbar": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\context\\AppContext.tsx::hideSnackbar",
+      "name": "hideSnackbar",
+      "type": "variable_declarator",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\context\\AppContext.tsx",
+      "lang": "js/ts",
+      "line": 48
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\context\\AppContext.tsx::useAppContext": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\context\\AppContext.tsx::useAppContext",
+      "name": "useAppContext",
+      "type": "function_declaration",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\context\\AppContext.tsx",
+      "lang": "js/ts",
+      "line": 91
+    },
+    "ai-enhanced-developer-experience\\frontend\\src\\lib\\utils.ts::cn": {
+      "id": "ai-enhanced-developer-experience\\frontend\\src\\lib\\utils.ts::cn",
+      "name": "cn",
+      "type": "function_declaration",
+      "file": "ai-enhanced-developer-experience\\frontend\\src\\lib\\utils.ts",
+      "lang": "js/ts",
+      "line": 4
+    },
+    "ai-enhanced-developer-experience\\sdk\\omnidev\\cli.py::view(\n": {
+      "id": "ai-enhanced-developer-experience\\sdk\\omnidev\\cli.py::view(\n",
+      "name": "view(\n",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\sdk\\omnidev\\cli.py",
+      "lang": "python",
+      "line": 24
+    },
+    "ai-enhanced-developer-experience\\sdk\\omnidev\\cli.py::ile": {
+      "id": "ai-enhanced-developer-experience\\sdk\\omnidev\\cli.py::ile",
+      "name": "ile",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\sdk\\omnidev\\cli.py",
+      "lang": "python",
+      "line": 51
+    },
+    "ai-enhanced-developer-experience\\sdk\\omnidev\\cli.py:: str ": {
+      "id": "ai-enhanced-developer-experience\\sdk\\omnidev\\cli.py:: str ",
+      "name": " str ",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\sdk\\omnidev\\cli.py",
+      "lang": "python",
+      "line": 75
+    },
+    "ai-enhanced-developer-experience\\sdk\\omnidev\\cli.py::r.A": {
+      "id": "ai-enhanced-developer-experience\\sdk\\omnidev\\cli.py::r.A",
+      "name": "r.A",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\sdk\\omnidev\\cli.py",
+      "lang": "python",
+      "line": 93
+    },
+    "ai-enhanced-developer-experience\\sdk\\omnidev\\cli.py::ivity ": {
+      "id": "ai-enhanced-developer-experience\\sdk\\omnidev\\cli.py::ivity ",
+      "name": "ivity ",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\sdk\\omnidev\\cli.py",
+      "lang": "python",
+      "line": 111
+    },
+    "ai-enhanced-developer-experience\\sdk\\omnidev\\client.py::OmniDevClient": {
+      "id": "ai-enhanced-developer-experience\\sdk\\omnidev\\client.py::OmniDevClient",
+      "name": "OmniDevClient",
+      "type": "class_definition",
+      "file": "ai-enhanced-developer-experience\\sdk\\omnidev\\client.py",
+      "lang": "python",
+      "line": 5
+    },
+    "ai-enhanced-developer-experience\\sdk\\omnidev\\client.py::__init__": {
+      "id": "ai-enhanced-developer-experience\\sdk\\omnidev\\client.py::__init__",
+      "name": "__init__",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\sdk\\omnidev\\client.py",
+      "lang": "python",
+      "line": 8
+    },
+    "ai-enhanced-developer-experience\\sdk\\omnidev\\client.py::review_diff": {
+      "id": "ai-enhanced-developer-experience\\sdk\\omnidev\\client.py::review_diff",
+      "name": "review_diff",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\sdk\\omnidev\\client.py",
+      "lang": "python",
+      "line": 18
+    },
+    "ai-enhanced-developer-experience\\sdk\\omnidev\\client.py::fix_traceback": {
+      "id": "ai-enhanced-developer-experience\\sdk\\omnidev\\client.py::fix_traceback",
+      "name": "fix_traceback",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\sdk\\omnidev\\client.py",
+      "lang": "python",
+      "line": 30
+    },
+    "ai-enhanced-developer-experience\\sdk\\omnidev\\client.py::generate_infra": {
+      "id": "ai-enhanced-developer-experience\\sdk\\omnidev\\client.py::generate_infra",
+      "name": "generate_infra",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\sdk\\omnidev\\client.py",
+      "lang": "python",
+      "line": 42
+    },
+    "ai-enhanced-developer-experience\\sdk\\omnidev\\client.py::ask": {
+      "id": "ai-enhanced-developer-experience\\sdk\\omnidev\\client.py::ask",
+      "name": "ask",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\sdk\\omnidev\\client.py",
+      "lang": "python",
+      "line": 52
+    },
+    "ai-enhanced-developer-experience\\sdk\\omnidev\\agents\\doctor.py::read_log_file": {
+      "id": "ai-enhanced-developer-experience\\sdk\\omnidev\\agents\\doctor.py::read_log_file",
+      "name": "read_log_file",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\sdk\\omnidev\\agents\\doctor.py",
+      "lang": "python",
+      "line": 3
+    },
+    "ai-enhanced-developer-experience\\sdk\\omnidev\\agents\\reviewer.py::get_git_diff": {
+      "id": "ai-enhanced-developer-experience\\sdk\\omnidev\\agents\\reviewer.py::get_git_diff",
+      "name": "get_git_diff",
+      "type": "function_definition",
+      "file": "ai-enhanced-developer-experience\\sdk\\omnidev\\agents\\reviewer.py",
+      "lang": "python",
+      "line": 4
+    },
+    "./src/App.tsx::App": {
+      "id": "./src/App.tsx::App",
+      "name": "App",
+      "type": "function_declaration",
+      "file": "./src/App.tsx",
+      "code": "function App() {\n  const [activeTab, setActiveTab] = useState<'dashboard' | 'repositories' | 'reviews' | 'settings'>('dashboard');\n  const [repositories, setRepositories] = useState<Repository[]>(INITIAL_REPOSITORIES);\n  const [reviews, setReviews] = useState<Review[]>(INITIAL_REVIEWS);\n  const [selectedReview, setSelectedReview] = useState<Review | null>(null);\n\n  // Settings State\n  const [settings, setSettings] = useState<SettingsType>({\n    githubToken: '',\n    aiProvider: 'gemini',\n    customPrompt: 'Focus heavily on security vulnerabilities, OWASP Top 10, and code structure best practices.',\n    autoReview: true\n  });\n\n  const [newRepoName, setNewRepoName] = useState('');\n  const [newRepoDesc, setNewRepoDesc] = useState('');\n  const [newRepoOwner, setNewRepoOwner] = useState('sentryguard-ai');\n  const [showAddRepoModal, setShowAddRepoModal] = useState(false);\n\n  // Supabase connection status is imported from client\n\n  // Toggle repository monitoring status\n  const toggleRepoStatus = (id: string) => {\n    setRepositories(\n      repositories.map((repo) =>\n        repo.id === id ? { ...repo, status: repo.status === 'active' ? 'inactive' : 'active' } : repo\n      )\n    );\n  };\n\n  // Add a new mock repository\n  const handleAddRepository = (e: React.FormEvent) => {\n    e.preventDefault();\n    if (!newRepoName) return;\n\n    const newRepo: Repository = {\n      id: Date.now().toString(),\n      name: newRepoName,\n      owner: newRepoOwner,\n      description: newRepoDesc,\n      status: 'active',\n      url: `https://github.com/${newRepoOwner}/${newRepoName}`\n    };\n\n    setRepositories([...repositories, newRepo]);\n    setNewRepoName('');\n    setNewRepoDesc('');\n    setShowAddRepoModal(false);\n  };\n\n  // Trigger a mock review\n  const handleTriggerReview = (repo: Repository) => {\n    const newReviewId = `rev-${Date.now()}`;\n    const newReview: Review = {\n      id: newReviewId,\n      repositoryId: repo.id,\n      repositoryName: repo.name,\n      branch: 'main',\n      status: 'pending',\n      issuesCount: 0,\n      createdAt: new Date().toISOString().replace('T', ' ').substring(0, 16)\n    };\n\n    setReviews([newReview, ...reviews]);\n    setActiveTab('reviews');\n\n    // Simulate completion after 3 seconds\n    setTimeout(() => {\n      setReviews(prevReviews => \n        prevReviews.map(r => \n          r.id === newReviewId \n            ? {\n                ...r,\n                status: 'completed',\n                score: Math.floor(Math.random() * 20) + 80, // Score between 80 and 100\n                issuesCount: 1,\n                issues: [\n                  {\n                    id: `iss-${Date.now()}`,\n                    reviewId: newReviewId,\n                    filePath: 'package.json',\n                    line: 15,\n                    severity: 'warning',\n                    category: 'Outdated Package',\n                    message: 'A dependency version with known moderate security advisory is used.',\n                    suggestion: 'Run npm audit fix or upgrade to the latest stable release.'\n                  }\n                ]\n              }\n            : r\n        )\n      );\n    }, 3000);\n  };\n\n  return (\n    <div className=\"flex h-screen bg-slate-50 text-slate-800\">\n      {/* Sidebar */}\n      <aside className=\"w-64 bg-white border-r border-slate-200 flex flex-col justify-between\">\n        <div>\n          {/* Brand Logo */}\n          <div className=\"p-6 flex items-center gap-3 border-b border-slate-100\">\n            <div className=\"bg-indigo-600 text-white p-2 rounded-xl shadow-md shadow-indigo-100\">\n              <Shield className=\"h-6 w-6\" />\n            </div>\n            <div>\n              <h1 className=\"text-lg font-bold text-slate-900 tracking-tight leading-none\">SentryGuard AI</h1>\n              <span className=\"text-[10px] text-slate-500 font-medium uppercase tracking-wider\">Security Engine</span>\n            </div>\n          </div>\n\n          {/* Navigation Links */}\n          <nav className=\"p-4 space-y-1\">\n            <button\n              onClick={() => setActiveTab('dashboard')}\n              className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors ${\n                activeTab === 'dashboard'\n                  ? 'bg-indigo-50 text-indigo-700'\n                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'\n              }`}\n            >\n              <LayoutDashboard className=\"h-5 w-5\" />\n              Dashboard\n            </button>\n            <button\n              onClick={() => setActiveTab('repositories')}\n              className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors ${\n                activeTab === 'repositories'\n                  ? 'bg-indigo-50 text-indigo-700'\n                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'\n              }`}\n            >\n              <FolderGit2 className=\"h-5 w-5\" />\n              Repositories\n            </button>\n            <button\n              onClick={() => setActiveTab('reviews')}\n              className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors ${\n                activeTab === 'reviews'\n                  ? 'bg-indigo-50 text-indigo-700'\n                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'\n              }`}\n            >\n              <FileCheck className=\"h-5 w-5\" />\n              Reviews\n            </button>\n            <button\n              onClick={() => setActiveTab('settings')}\n              className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors ${\n                activeTab === 'settings'\n                  ? 'bg-indigo-50 text-indigo-700'\n                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'\n              }`}\n            >\n              <SettingsIcon className=\"h-5 w-5\" />\n              Settings\n            </button>\n          </nav>\n        </div>\n\n        {/* Integration Status Footer */}\n        <div className=\"p-4 border-t border-slate-100 bg-slate-50/50\">\n          <div className=\"flex items-center gap-3\">\n            <Database className={`h-5 w-5 ${isSupabaseConfigured ? 'text-emerald-500' : 'text-amber-500'}`} />\n            <div>\n              <p className=\"text-xs font-semibold text-slate-700\">Supabase DB</p>\n              <p className=\"text-[10px] text-slate-500 truncate max-w-[160px]\">\n                {isSupabaseConfigured ? 'Connected' : 'Placeholder Config'}\n              </p>\n            </div>\n          </div>\n        </div>\n      </aside>\n\n      {/* Main Content Area */}\n      <main className=\"flex-1 flex flex-col overflow-y-auto\">\n        {/* Header */}\n        <header className=\"bg-white border-b border-slate-200 h-16 flex items-center justify-between px-8\">\n          <h2 className=\"text-xl font-bold text-slate-900 capitalize\">{activeTab}</h2>\n          <div className=\"flex items-center gap-4\">\n            <span className=\"text-xs bg-slate-100 text-slate-600 px-3 py-1.5 rounded-full font-medium flex items-center gap-1.5\">\n              <span className=\"h-2 w-2 rounded-full bg-emerald-500 animate-pulse\"></span>\n              Service Status: Active\n            </span>\n          </div>\n        </header>\n\n        {/* Content Screens */}\n        <div className=\"p-8 max-w-7xl w-full mx-auto space-y-6\">\n          \n          {/* TAB 1: DASHBOARD */}\n          {activeTab === 'dashboard' && (\n            <div className=\"space-y-6\">\n              {/* Stats Grid */}\n              <div className=\"grid grid-cols-1 md:grid-cols-4 gap-6\">\n                <div className=\"bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between\">\n                  <div>\n                    <p className=\"text-sm font-medium text-slate-500\">Monitored Repos</p>\n                    <p className=\"text-3xl font-bold text-slate-900 mt-1\">\n                      {repositories.filter(r => r.status === 'active').length}\n                    </p>\n                  </div>\n                  <div className=\"bg-blue-50 text-blue-600 p-3 rounded-lg\">\n                    <FolderGit2 className=\"h-6 w-6\" />\n                  </div>\n                </div>\n\n                <div className=\"bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between\">\n                  <div>\n                    <p className=\"text-sm font-medium text-slate-500\">Security Score</p>\n                    <p className=\"text-3xl font-bold text-slate-900 mt-1\">89%</p>\n                  </div>\n                  <div className=\"bg-emerald-50 text-emerald-600 p-3 rounded-lg\">\n                    <CheckCircle2 className=\"h-6 w-6\" />\n                  </div>\n                </div>\n\n                <div className=\"bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between\">\n                  <div>\n                    <p className=\"text-sm font-medium text-slate-500\">Total Vulnerabilities</p>\n                    <p className=\"text-3xl font-bold text-slate-900 mt-1\">\n                      {reviews.reduce((sum, r) => sum + r.issuesCount, 0)}\n                    </p>\n                  </div>\n                  <div className=\"bg-rose-50 text-rose-600 p-3 rounded-lg\">\n                    <AlertTriangle className=\"h-6 w-6\" />\n                  </div>\n                </div>\n\n                <div className=\"bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between\">\n                  <div>\n                    <p className=\"text-sm font-medium text-slate-500\">Total Scans</p>\n                    <p className=\"text-3xl font-bold text-slate-900 mt-1\">{reviews.length}</p>\n                  </div>\n                  <div className=\"bg-purple-50 text-purple-600 p-3 rounded-lg\">\n                    <FileCheck className=\"h-6 w-6\" />\n                  </div>\n                </div>\n              </div>\n\n              {/* Action and Recent Activity Row */}\n              <div className=\"grid grid-cols-1 lg:grid-cols-3 gap-6\">\n                {/* Active Repos Quick List */}\n                <div className=\"bg-white p-6 rounded-xl border border-slate-200 shadow-sm lg:col-span-1 space-y-4\">\n                  <h3 className=\"text-base font-bold text-slate-900\">Trigger Review</h3>\n                  <p className=\"text-xs text-slate-500\">Select an active repository to trigger a code audit.</p>\n                  <div className=\"space-y-2\">\n                    {repositories\n                      .filter((r) => r.status === 'active')\n                      .map((repo) => (\n                        <div\n                          key={repo.id}\n                          className=\"flex items-center justify-between p-3 bg-slate-50 rounded-lg border border-slate-100 hover:border-slate-200 transition-colors\"\n                        >\n                          <div className=\"truncate pr-2\">\n                            <p className=\"text-sm font-medium text-slate-800 truncate\">{repo.name}</p>\n                            <p className=\"text-[10px] text-slate-400\">Branch: main</p>\n                          </div>\n                          <button\n                            onClick={() => handleTriggerReview(repo)}\n                            className=\"bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-3 py-1.5 rounded flex items-center gap-1.5 shadow-sm transition-colors\"\n                          >\n                            <Play className=\"h-3 w-3 fill-current\" />\n                            Run Scan\n                          </button>\n                        </div>\n                      ))}\n                  </div>\n                </div>\n\n                {/* Recent Reviews */}\n                <div className=\"bg-white p-6 rounded-xl border border-slate-200 shadow-sm lg:col-span-2 space-y-4\">\n                  <div className=\"flex items-center justify-between\">\n                    <h3 className=\"text-base font-bold text-slate-900\">Recent Security Reviews</h3>\n                    <button\n                      onClick={() => setActiveTab('reviews')}\n                      className=\"text-xs font-bold text-indigo-600 hover:text-indigo-800 hover:underline\"\n                    >\n                      View All\n                    </button>\n                  </div>\n                  <div className=\"overflow-x-auto\">\n                    <table className=\"w-full text-left border-collapse\">\n                      <thead>\n                        <tr className=\"border-b border-slate-100 text-xs text-slate-400 font-bold uppercase\">\n                          <th className=\"pb-3\">Repository</th>\n                          <th className=\"pb-3\">Status</th>\n                          <th className=\"pb-3\">Issues</th>\n                          <th className=\"pb-3\">Score</th>\n                          <th className=\"pb-3\">Date</th>\n                        </tr>\n                      </thead>\n                      <tbody className=\"divide-y divide-slate-100 text-sm\">\n                        {reviews.slice(0, 5).map((rev) => (\n                          <tr key={rev.id} className=\"hover:bg-slate-50/50\">\n                            <td className=\"py-3 font-medium text-slate-900\">\n                              <span className=\"block font-semibold\">{rev.repositoryName}</span>\n                              <span className=\"text-[10px] text-slate-500\">{rev.branch}</span>\n                            </td>\n                            <td className=\"py-3\">\n                              {rev.status === 'completed' && (\n                                <span className=\"inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full\">\n                                  Completed\n                                </span>\n                              )}\n                              {rev.status === 'pending' && (\n                                <span className=\"inline-flex items-center gap-1 text-xs font-semibold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full animate-pulse\">\n                                  Running...\n                                </span>\n                              )}\n                              {rev.status === 'failed' && (\n                                <span className=\"inline-flex items-center gap-1 text-xs font-semibold text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-full\">\n                                  Failed\n                                </span>\n                              )}\n                            </td>\n                            <td className=\"py-3 font-medium\">\n                              {rev.status === 'pending' ? (\n                                <span className=\"text-slate-400\">\u2014</span>\n                              ) : rev.issuesCount > 0 ? (\n                                <span className=\"text-rose-600 font-semibold\">{rev.issuesCount} found</span>\n                              ) : (\n                                <span className=\"text-slate-500\">None</span>\n                              )}\n                            </td>\n                            <td className=\"py-3 font-bold\">\n                              {rev.status === 'completed' && rev.score ? (\n                                <span\n                                  className={`${\n                                    rev.score >= 90\n                                      ? 'text-emerald-600'\n                                      : rev.score >= 80\n                                      ? 'text-amber-600'\n                                      : 'text-rose-600'\n                                  }`}\n                                >\n                                  {rev.score}/100\n                                </span>\n                              ) : (\n                                <span className=\"text-slate-400\">\u2014</span>\n                              )}\n                            </td>\n                            <td className=\"py-3 text-xs text-slate-500\">{rev.createdAt}</td>\n                          </tr>\n                        ))}\n                      </tbody>\n                    </table>\n                  </div>\n                </div>\n              </div>\n            </div>\n          )}\n\n          {/* TAB 2: REPOSITORIES */}\n          {activeTab === 'repositories' && (\n            <div className=\"space-y-6\">\n              {/* Repository Actions Bar */}\n              <div className=\"flex items-center justify-between\">\n                <div className=\"relative w-72\">\n                  <Search className=\"absolute left-3 top-2.5 h-4 w-4 text-slate-400\" />\n                  <input\n                    type=\"text\"\n                    placeholder=\"Search repositories...\"\n                    className=\"w-full pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500\"\n                  />\n                </div>\n                <button\n                  onClick={() => setShowAddRepoModal(true)}\n                  className=\"bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm px-4 py-2 rounded-lg flex items-center gap-2 shadow-sm transition-colors\"\n                >\n                  <Plus className=\"h-4 w-4\" />\n                  Add Repository\n                </button>\n              </div>\n\n              {/* Add Repository Modal (Inline simulation for simplicity) */}\n              {showAddRepoModal && (\n                <form\n                  onSubmit={handleAddRepository}\n                  className=\"bg-white p-6 rounded-xl border border-indigo-200 shadow-md space-y-4 max-w-lg\"\n                >\n                  <div className=\"flex justify-between items-center border-b border-slate-100 pb-3\">\n                    <h4 className=\"font-bold text-slate-900\">Add Mock Repository</h4>\n                    <button\n                      type=\"button\"\n                      onClick={() => setShowAddRepoModal(false)}\n                      className=\"text-slate-400 hover:text-slate-600 text-sm font-semibold\"\n                    >\n                      Cancel\n                    </button>\n                  </div>\n                  <div className=\"grid grid-cols-2 gap-4\">\n                    <div>\n                      <label className=\"block text-xs font-semibold text-slate-600 mb-1\">Owner</label>\n                      <input\n                        type=\"text\"\n                        value={newRepoOwner}\n                        onChange={(e) => setNewRepoOwner(e.target.value)}\n                        className=\"w-full px-3 py-2 border border-slate-200 rounded text-sm focus:outline-none focus:border-indigo-500\"\n                        required\n                      />\n                    </div>\n                    <div>\n                      <label className=\"block text-xs font-semibold text-slate-600 mb-1\">Name</label>\n                      <input\n                        type=\"text\"\n                        placeholder=\"sentryguard-agent\"\n                        value={newRepoName}\n                        onChange={(e) => setNewRepoName(e.target.value)}\n                        className=\"w-full px-3 py-2 border border-slate-200 rounded text-sm focus:outline-none focus:border-indigo-500\"\n                        required\n                      />\n                    </div>\n                  </div>\n                  <div>\n                    <label className=\"block text-xs font-semibold text-slate-600 mb-1\">Description</label>\n                    <textarea\n                      placeholder=\"Optional repository description...\"\n                      value={newRepoDesc}\n                      onChange={(e) => setNewRepoDesc(e.target.value)}\n                      className=\"w-full px-3 py-2 border border-slate-200 rounded text-sm focus:outline-none focus:border-indigo-500 h-20 resize-none\"\n                    />\n                  </div>\n                  <button\n                    type=\"submit\"\n                    className=\"w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 rounded text-sm transition-colors\"\n                  >\n                    Add and Enable Scanning\n                  </button>\n                </form>\n              )}\n\n              {/* Repositories List */}\n              <div className=\"grid grid-cols-1 md:grid-cols-3 gap-6\">\n                {repositories.map((repo) => (\n                  <div\n                    key={repo.id}\n                    className=\"bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between h-48 hover:border-slate-300 transition-colors\"\n                  >\n                    <div>\n                      <div className=\"flex items-center justify-between mb-2\">\n                        <span\n                          className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${\n                            repo.status === 'active'\n                              ? 'text-emerald-700 bg-emerald-50'\n                              : 'text-slate-600 bg-slate-100'\n                          }`}\n                        >\n                          {repo.status === 'active' ? 'Monitored' : 'Disabled'}\n                        </span>\n                        {repo.url && (\n                          <a\n                            href={repo.url}\n                            target=\"_blank\"\n                            rel=\"noopener noreferrer\"\n                            className=\"text-slate-400 hover:text-slate-600\"\n                          >\n                            <ExternalLink className=\"h-4 w-4\" />\n                          </a>\n                        )}\n                      </div>\n                      <h4 className=\"font-bold text-slate-900 text-base mb-1 truncate\">{repo.name}</h4>\n                      <p className=\"text-xs text-slate-500 line-clamp-2\">{repo.description || 'No description.'}</p>\n                    </div>\n\n                    <div className=\"flex items-center justify-between border-t border-slate-100 pt-4 mt-4\">\n                      <span className=\"text-[10px] text-slate-400\">\n                        {repo.lastReviewAt ? `Scan: ${repo.lastReviewAt}` : 'Never scanned'}\n                      </span>\n                      <button\n                        onClick={() => toggleRepoStatus(repo.id)}\n                        className={`text-xs font-semibold px-3 py-1.5 rounded transition-colors ${\n                          repo.status === 'active'\n                            ? 'bg-slate-100 hover:bg-slate-200 text-slate-700'\n                            : 'bg-indigo-600 hover:bg-indigo-700 text-white'\n                        }`}\n                      >\n                        {repo.status === 'active' ? 'Disable' : 'Enable'}\n                      </button>\n                    </div>\n                  </div>\n                ))}\n              </div>\n            </div>\n          )}\n\n          {/* TAB 3: REVIEWS */}\n          {activeTab === 'reviews' && (\n            <div className=\"grid grid-cols-1 lg:grid-cols-3 gap-8\">\n              {/* Left Column: Review History List */}\n              <div className=\"lg:col-span-1 space-y-4 bg-white p-6 rounded-xl border border-slate-200 shadow-sm h-fit\">\n                <h3 className=\"text-base font-bold text-slate-900\">History</h3>\n                <div className=\"space-y-3 divide-y divide-slate-100\">\n                  {reviews.map((rev) => (\n                    <div\n                      key={rev.id}\n                      onClick={() => rev.status === 'completed' && setSelectedReview(rev)}\n                      className={`pt-3 first:pt-0 cursor-pointer group`}\n                    >\n                      <div className=\"flex items-center justify-between\">\n                        <span className=\"font-bold text-sm text-slate-800 group-hover:text-indigo-600 transition-colors\">\n                          {rev.repositoryName}\n                        </span>\n                        {rev.status === 'completed' && rev.score && (\n                          <span\n                            className={`text-xs font-bold ${\n                              rev.score >= 90 ? 'text-emerald-600' : 'text-amber-600'\n                            }`}\n                          >\n                            {rev.score}/100\n                          </span>\n                        )}\n                      </div>\n                      <div className=\"flex justify-between items-center text-[10px] text-slate-400 mt-1\">\n                        <span>Branch: {rev.branch}</span>\n                        <span>{rev.createdAt}</span>\n                      </div>\n                      <div className=\"mt-2 flex items-center justify-between\">\n                        <span\n                          className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${\n                            rev.status === 'completed'\n                              ? 'text-emerald-700 bg-emerald-50'\n                              : rev.status === 'pending'\n                              ? 'text-indigo-700 bg-indigo-50 animate-pulse'\n                              : 'text-rose-700 bg-rose-50'\n                          }`}\n                        >\n                          {rev.status}\n                        </span>\n                        {rev.status === 'completed' && (\n                          <span className=\"text-[10px] text-rose-500 font-semibold\">\n                            {rev.issuesCount} issues\n                          </span>\n                        )}\n                      </div>\n                    </div>\n                  ))}\n                </div>\n              </div>\n\n              {/* Right Column: Review Details & Audited Issues */}\n              <div className=\"lg:col-span-2 space-y-6\">\n                {selectedReview ? (\n                  <div className=\"bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-6\">\n                    <div className=\"flex items-center justify-between border-b border-slate-100 pb-4\">\n                      <div>\n                        <h3 className=\"text-lg font-bold text-slate-900\">\n                          Review Findings: {selectedReview.repositoryName}\n                        </h3>\n                        <p className=\"text-xs text-slate-500 mt-0.5\">\n                          ID: {selectedReview.id} | Scan date: {selectedReview.createdAt}\n                        </p>\n                      </div>\n                      <div className=\"text-right\">\n                        <p className=\"text-xs font-semibold text-slate-500\">Security Score</p>\n                        <p className=\"text-3xl font-extrabold text-emerald-600\">{selectedReview.score}/100</p>\n                      </div>\n                    </div>\n\n                    {/* Findings list */}\n                    {selectedReview.issues && selectedReview.issues.length > 0 ? (\n                      <div className=\"space-y-4\">\n                        <h4 className=\"font-bold text-sm text-slate-700\">Vulnerabilities & Suggestions</h4>\n                        {selectedReview.issues.map((issue) => (\n                          <div\n                            key={issue.id}\n                            className={`p-4 rounded-lg border ${\n                              issue.severity === 'error'\n                                ? 'bg-rose-50/50 border-rose-200'\n                                : issue.severity === 'warning'\n                                ? 'bg-amber-50/50 border-amber-200'\n                                : 'bg-blue-50/50 border-blue-200'\n                            } space-y-2`}\n                          >\n                            <div className=\"flex items-center justify-between\">\n                              <div className=\"flex items-center gap-2\">\n                                {issue.severity === 'error' && (\n                                  <AlertCircle className=\"h-4 w-4 text-rose-600\" />\n                                )}\n                                {issue.severity === 'warning' && (\n                                  <AlertTriangle className=\"h-4 w-4 text-amber-600\" />\n                                )}\n                                {issue.severity === 'info' && <Info className=\"h-4 w-4 text-blue-600\" />}\n                                <span\n                                  className={`text-xs font-bold uppercase tracking-wider ${\n                                    issue.severity === 'error'\n                                      ? 'text-rose-700'\n                                      : issue.severity === 'warning'\n                                      ? 'text-amber-700'\n                                      : 'text-blue-700'\n                                  }`}\n                                >\n                                  {issue.category} \u2022 {issue.severity}\n                                </span>\n                              </div>\n                              <span className=\"text-[10px] text-slate-500 font-mono\">\n                                {issue.filePath}:{issue.line}\n                              </span>\n                            </div>\n                            <p className=\"text-sm font-semibold text-slate-800\">{issue.message}</p>\n                            {issue.suggestion && (\n                              <div className=\"mt-3 p-3 bg-white rounded border border-slate-100 space-y-1\">\n                                <span className=\"text-[10px] font-bold text-slate-400 uppercase tracking-wider block\">\n                                  Recommendation:\n                                </span>\n                                <p className=\"text-xs font-mono text-indigo-700 leading-relaxed\">\n                                  {issue.suggestion}\n                                </p>\n                              </div>\n                            )}\n                          </div>\n                        ))}\n                      </div>\n                    ) : (\n                      <div className=\"py-12 text-center text-slate-500\">\n                        <CheckCircle2 className=\"h-12 w-12 text-emerald-500 mx-auto mb-3\" />\n                        <p className=\"font-semibold text-sm\">Perfect Score! No issues identified.</p>\n                        <p className=\"text-xs text-slate-400 mt-1\">This repository adheres to standard security guidelines.</p>\n                      </div>\n                    )}\n                  </div>\n                ) : (\n                  <div className=\"bg-white p-12 rounded-xl border border-slate-200 border-dashed text-center text-slate-500 h-96 flex flex-col justify-center items-center\">\n                    <Code className=\"h-12 w-12 text-slate-300 mb-3\" />\n                    <p className=\"font-semibold text-sm\">Select a completed review</p>\n                    <p className=\"text-xs text-slate-400 mt-1\">\n                      Choose one from the scan history list on the left to display vulnerabilities.\n                    </p>\n                  </div>\n                )}\n              </div>\n            </div>\n          )}\n\n          {/* TAB 4: SETTINGS */}\n          {activeTab === 'settings' && (\n            <div className=\"bg-white p-8 rounded-xl border border-slate-200 shadow-sm space-y-8 max-w-3xl\">\n              <div className=\"border-b border-slate-100 pb-4\">\n                <h3 className=\"text-lg font-bold text-slate-900\">SentryGuard Engine Configuration</h3>\n                <p className=\"text-xs text-slate-500 mt-0.5\">Manage your repository secrets and AI credentials.</p>\n              </div>\n\n              {/* Secrets Setup */}\n              <div className=\"space-y-4\">\n                <h4 className=\"text-sm font-bold text-slate-800 flex items-center gap-2\">\n                  <Code className=\"h-4 w-4\" />\n                  GitHub Integration\n                </h4>\n                <div>\n                  <label className=\"block text-xs font-semibold text-slate-600 mb-1\">\n                    GitHub Personal Access Token (PAT)\n                  </label>\n                  <input\n                    type=\"password\"\n                    placeholder=\"ghp_************************************\"\n                    value={settings.githubToken}\n                    onChange={(e) => setSettings({ ...settings, githubToken: e.target.value })}\n                    className=\"w-full max-w-md px-3 py-2 border border-slate-200 rounded text-sm focus:outline-none focus:border-indigo-500\"\n                  />\n                  <span className=\"block text-[10px] text-slate-400 mt-1\">\n                    Required for SentryGuard AI to fetch private code and leave inline code comments.\n                  </span>\n                </div>\n              </div>\n\n              {/* AI Config */}\n              <div className=\"space-y-4 pt-4 border-t border-slate-100\">\n                <h4 className=\"text-sm font-bold text-slate-800 flex items-center gap-2\">\n                  <Shield className=\"h-4 w-4\" />\n                  AI Agent Configuration\n                </h4>\n                <div className=\"grid grid-cols-2 gap-6 max-w-md\">\n                  <div>\n                    <label className=\"block text-xs font-semibold text-slate-600 mb-1\">AI Review Provider</label>\n                    <select\n                      value={settings.aiProvider}\n                      onChange={(e) =>\n                        setSettings({ ...settings, aiProvider: e.target.value as any })\n                      }\n                      className=\"w-full px-3 py-2 border border-slate-200 rounded text-sm bg-white focus:outline-none focus:border-indigo-500\"\n                    >\n                      <option value=\"gemini\">Gemini 3.5 Flash</option>\n                      <option value=\"openai\">GPT-4o (OpenAI)</option>\n                      <option value=\"anthropic\">Claude 3.5 Sonnet</option>\n                    </select>\n                  </div>\n\n                  <div className=\"flex items-center mt-6\">\n                    <label className=\"flex items-center gap-2 cursor-pointer\">\n                      <input\n                        type=\"checkbox\"\n                        checked={settings.autoReview}\n                        onChange={(e) => setSettings({ ...settings, autoReview: e.target.checked })}\n                        className=\"rounded border-slate-300 text-indigo-600 focus:ring-indigo-500\"\n                      />\n                      <span className=\"text-xs font-semibold text-slate-700\">Auto-review on commit</span>\n                    </label>\n                  </div>\n                </div>\n\n                <div>\n                  <label className=\"block text-xs font-semibold text-slate-600 mb-1\">Custom Review Prompt</label>\n                  <textarea\n                    value={settings.customPrompt}\n                    onChange={(e) => setSettings({ ...settings, customPrompt: e.target.value })}\n                    className=\"w-full px-3 py-2 border border-slate-200 rounded text-sm focus:outline-none focus:border-indigo-500 h-24 resize-none\"\n                  />\n                </div>\n              </div>\n\n              {/* Supabase status display */}\n              <div className=\"space-y-4 pt-4 border-t border-slate-100\">\n                <h4 className=\"text-sm font-bold text-slate-800 flex items-center gap-2\">\n                  <Database className=\"h-4 w-4\" />\n                  Supabase Credentials\n                </h4>\n                <div className=\"grid grid-cols-1 md:grid-cols-2 gap-4 text-xs\">\n                  <div className=\"bg-slate-50 p-3 rounded border border-slate-100\">\n                    <span className=\"font-semibold text-slate-500 block mb-1\">VITE_SUPABASE_URL</span>\n                    <code className=\"text-[11px] block truncate\">{configuredUrl}</code>\n                  </div>\n                  <div className=\"bg-slate-50 p-3 rounded border border-slate-100\">\n                    <span className=\"font-semibold text-slate-500 block mb-1\">Supabase Client Status</span>\n                    <span\n                      className={`inline-flex items-center gap-1 font-bold mt-1 ${\n                        isSupabaseConfigured ? 'text-emerald-600' : 'text-amber-600'\n                      }`}\n                    >\n                      <span\n                        className={`h-1.5 w-1.5 rounded-full ${\n                          isSupabaseConfigured ? 'bg-emerald-500' : 'bg-amber-500'\n                        }`}\n                      ></span>\n                      {isSupabaseConfigured ? 'Configured' : 'Using Local/Placeholder Creds'}\n                    </span>\n                  </div>\n                </div>\n              </div>\n            </div>\n          )}\n        </div>\n      </main>\n    </div>\n  );\n}\n"
+    },
+    "./src/App.tsx::toggleRepoStatus": {
+      "id": "./src/App.tsx::toggleRepoStatus",
+      "name": "toggleRepoStatus",
+      "type": "variable_declarator",
+      "file": "./src/App.tsx",
+      "code": "toggleRepoStatus = (id: string) => {\n    setRepositories(\n      repositories.map((repo) =>\n        repo.id === id ? { ...repo, status: repo.status === 'active' ? 'inactive' : 'active' } : repo\n      )\n    );\n  }"
+    },
+    "./src/App.tsx::handleAddRepository": {
+      "id": "./src/App.tsx::handleAddRepository",
+      "name": "handleAddRepository",
+      "type": "variable_declarator",
+      "file": "./src/App.tsx",
+      "code": "handleAddRepository = (e: React.FormEvent) => {\n    e.preventDefault();\n    if (!newRepoName) return;\n\n    const newRepo: Repository = {\n      id: Date.now().toString(),\n      name: newRepoName,\n      owner: newRepoOwner,\n      description: newRepoDesc,\n      status: 'active',\n      url: `https://github.com/${newRepoOwner}/${newRepoName}`\n    };\n\n    setRepositories([...repositories, newRepo]);\n    setNewRepoName('');\n    setNewRepoDesc('');\n    setShowAddRepoModal(false);\n  }"
+    },
+    "./src/App.tsx::handleTriggerReview": {
+      "id": "./src/App.tsx::handleTriggerReview",
+      "name": "handleTriggerReview",
+      "type": "variable_declarator",
+      "file": "./src/App.tsx",
+      "code": "handleTriggerReview = (repo: Repository) => {\n    const newReviewId = `rev-${Date.now()}`;\n    const newReview: Review = {\n      id: newReviewId,\n      repositoryId: repo.id,\n      repositoryName: repo.name,\n      branch: 'main',\n      status: 'pending',\n      issuesCount: 0,\n      createdAt: new Date().toISOString().replace('T', ' ').substring(0, 16)\n    };\n\n    setReviews([newReview, ...reviews]);\n    setActiveTab('reviews');\n\n    // Simulate completion after 3 seconds\n    setTimeout(() => {\n      setReviews(prevReviews => \n        prevReviews.map(r => \n          r.id === newReviewId \n            ? {\n                ...r,\n                status: 'completed',\n                score: Math.floor(Math.random() * 20) + 80, // Score between 80 and 100\n                issuesCount: 1,\n                issues: [\n                  {\n                    id: `iss-${Date.now()}`,\n                    reviewId: newReviewId,\n                    filePath: 'package.json',\n                    line: 15,\n                    severity: 'warning',\n                    category: 'Outdated Package',\n                    message: 'A dependency version with known moderate security advisory is used.',\n                    suggestion: 'Run npm audit fix or upgrade to the latest stable release.'\n                  }\n                ]\n              }\n            : r\n        )\n      );\n    }, 3000);\n  }"
+    }
+  },
+  "edges": [],
+  "hashes": {
+    "./sentryguard-ai/dashboard/static/app.js": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "./sentryguard-ai/dashboard/static/graph.js": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ai-enhanced-developer-experience\\.gitignore": "e9cbb0224c4a3d23a6019ba557e0cd568c1ad5e1582ff1e335fb7d99b7a1055d",
+    "ai-enhanced-developer-experience\\FRONTEND_DEEP_STUDY.md": "8925cf766584e9f9927e8b90bf9f52f8285a60f45edc1b3e39b7d422d6e1dd15",
+    "ai-enhanced-developer-experience\\graph_canche.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ai-enhanced-developer-experience\\pyrightconfig.json": "3acaf4c12096b0f88aff6ce9471ab552c6a0d801dfadf37b08f559b3a4631900",
+    "ai-enhanced-developer-experience\\README.md": "94700143a7c6bc8c48b6ffe0b5b6392b4cb32a66ba6e82ad4bbe1936dc5da29c",
+    "ai-enhanced-developer-experience\\test_sdk.py": "b3e3b9a9aeee6dafa2ca4fff571d311d80aa6c8046749bb1a5e93f10c059f766",
+    "ai-enhanced-developer-experience\\.vscode\\settings.json": "dd063e37edc76ed88de968f7edce9e7b46bd610aafa6dc9c1172321940b4d359",
+    "ai-enhanced-developer-experience\\backend\\.gitignore": "248f70764ceaec1738e81dcc37a59cc6613462cd5e8ae563a365aad5d44a3290",
+    "ai-enhanced-developer-experience\\backend\\check_db.py": "f874dd0cb241509706da6a44486afafa0c80467fdede8b0175c065ac354c0749",
+    "ai-enhanced-developer-experience\\backend\\coomands to run": "e3aedf48f33b380e39271f9f9b441e3ec0dbc789ac1ca462e2cab101e6023d44",
+    "ai-enhanced-developer-experience\\backend\\main.py": "2371d46bb9f9b463d8c7107897833b08b7cee0b5fa35b986fa618b342d37221d",
+    "ai-enhanced-developer-experience\\backend\\omnidev.db": "3b4e589fd6d338d0d2353545cec97bcd9d638f71a69727ac1f685b17d871e764",
+    "ai-enhanced-developer-experience\\backend\\requirements.txt": "d197735ebb4eaea19b52dbd67af7721c934025d8f0d00516cd3bde03fe540dad",
+    "ai-enhanced-developer-experience\\backend\\test_agents.py": "7c098158df8cc8a7a0435e6bf4ed2f267d36fb097fee02d439fe12395d2c8cd9",
+    "ai-enhanced-developer-experience\\backend\\agents\\devops_agent.py": "209f7a35fcaf1f5e430c3e9a46dcc0f08aeaeca3f0d449c90cc76052b1b3ea08",
+    "ai-enhanced-developer-experience\\backend\\agents\\onboarding_agent.py": "b185b941ff8d035b3554b0a8f0f5f16819d8aa88e59bb43ec29a8fc562863f98",
+    "ai-enhanced-developer-experience\\backend\\services\\github_service.py": "658d6116c44cbd467a127c144728ba8d2a49edac1cdc4028d520f855a5d54f8a",
+    "ai-enhanced-developer-experience\\backend\\services\\sandbox_service.py": "97aa106e0c59d573e1124e128baa3a7fb127264295221ec8f290be80de992fbd",
+    "ai-enhanced-developer-experience\\frontend\\.gitignore": "cfdbd5a321f3ba279e434c025fc9a44bf2d3bd3a1af5affb8429d79bd18af054",
+    "ai-enhanced-developer-experience\\frontend\\AGENTS.md": "ec1b6e023814ae1a510b02ea62229e5eb035d75e39e3335d5ea7f5ce5654d567",
+    "ai-enhanced-developer-experience\\frontend\\CLAUDE.md": "d631d88045f74623d568adfb4783b72e3d1b732330d749bc6c72e6648d4581d3",
+    "ai-enhanced-developer-experience\\frontend\\components.json": "55f98c0800df5dbb7a1215f94711437651394ccacdd809dc4f71c3efe926dfc9",
+    "ai-enhanced-developer-experience\\frontend\\eslint.config.mjs": "275a07c13fc7c83a652efcfa9fb6a207c451a2f5088e6793415ce44281285720",
+    "ai-enhanced-developer-experience\\frontend\\next.config.ts": "a972c4f0ffa6dd714e7909b02d1ac19d2f2fe3d01f191efd2c5054bd6f142ec1",
+    "ai-enhanced-developer-experience\\frontend\\package-lock.json": "12b84aa157e91a2519643d37887f702e8f5872b0c68fbb6bae242646d451ae96",
+    "ai-enhanced-developer-experience\\frontend\\package.json": "579f2a9db55b19fccb18d23c863a38e14a9ff9129b1901d40b121e264846d3e2",
+    "ai-enhanced-developer-experience\\frontend\\postcss.config.mjs": "7b299d3d3b16699ddda397c0b2373b3af4f25f8fc9ccc9b3d9e64ef083bc1c21",
+    "ai-enhanced-developer-experience\\frontend\\README.md": "3b3ed71ebf50e973209bc634f6849e8ecf235a6c0686c285e1f36af5caa1c2cc",
+    "ai-enhanced-developer-experience\\frontend\\tsconfig.json": "dbacf04aa5f38c1ce4b0f030fbb84e5adff19306fb785b2e4aafef9c58705658",
+    "ai-enhanced-developer-experience\\frontend\\public\\file.svg": "2b67812c325c199a02536cdbeea0c593a72f707d323b72ee3e08dbab06753bd4",
+    "ai-enhanced-developer-experience\\frontend\\public\\globe.svg": "b614b9bf183925957661ac851498fe1d8029fd43a62fbfed86f9e2624a57e7cf",
+    "ai-enhanced-developer-experience\\frontend\\public\\next.svg": "55995dfad6ecb4945a1e856ddca03c5e16aa5bf13fd21b4df6a74ae79357bcfc",
+    "ai-enhanced-developer-experience\\frontend\\public\\vercel.svg": "f081337b2fee635b455b63275406a3e7f39d6a014e25ad90dab5a67e62a12ac4",
+    "ai-enhanced-developer-experience\\frontend\\public\\window.svg": "644768c4aaeb4767bce293344eeb0c125fb804a94d801440424072202d85e3a1",
+    "ai-enhanced-developer-experience\\frontend\\public\\illustrations\\code_reviewer.jpg": "8b7068ebc463d4173f3c95c62dccbad569d2d795597193d8a9a5f59eea2058d4",
+    "ai-enhanced-developer-experience\\frontend\\public\\illustrations\\infra_builder.jpg": "c85e5a8eef25e75657315dff17fe86e6db23e567a2516d81b53aa02d64ab3966",
+    "ai-enhanced-developer-experience\\frontend\\public\\illustrations\\pipeline_doctor.jpg": "618a3474a1a1cc50184178d802da130abcda1e8621bb238dd7248285de8e2ed6",
+    "ai-enhanced-developer-experience\\frontend\\public\\illustrations\\team_buddy.jpg": "ab9c5cb48d217cda1d73c585ac7236edbeb4cca66ce021f0e89829c707fa6238",
+    "ai-enhanced-developer-experience\\frontend\\src\\app\\favicon.ico": "2b8ad2d33455a8f736fc3a8ebf8f0bdea8848ad4c0db48a2833bd0f9cd775932",
+    "ai-enhanced-developer-experience\\frontend\\src\\app\\globals.css": "6d578c9d4a54d1e6ca96646c4931a6bf14def0f7a9650da7bd4109016a99c0e3",
+    "ai-enhanced-developer-experience\\frontend\\src\\app\\layout.tsx": "305847a3e3924ced697fd497e77dcc6e58c9bb6a0ac6366da806dce5954cdbca",
+    "ai-enhanced-developer-experience\\frontend\\src\\app\\page.tsx": "421f0e34f494c8e21e1c9587af6ce4959eda5fff4d5409765dba8393cf742d9b",
+    "ai-enhanced-developer-experience\\frontend\\src\\app\\devops\\page.tsx": "5040d74e73bb45ea17353c68370205556fc1fe19edbf365228cb266cf1ac40e3",
+    "ai-enhanced-developer-experience\\frontend\\src\\app\\login\\page.tsx": "a88e4efe45808db06992f87b9302a8ccee9a9c9cecab4c28fe5d26787aacc71b",
+    "ai-enhanced-developer-experience\\frontend\\src\\app\\monitoring\\page.tsx": "b6adf92852a42187c4962907d3bac7f07d273b8400018779921b73a6ff2fe7ad",
+    "ai-enhanced-developer-experience\\frontend\\src\\app\\onboarding\\page.tsx": "3de82d35a0cff73ff2347fed426b70dbefd9c5971b1eb818bbda33d6474eae8c",
+    "ai-enhanced-developer-experience\\frontend\\src\\app\\profile\\page.tsx": "060e43598cc0c8bd22ee522b345f0f1571631f220a5f240687933f6b9fd13e30",
+    "ai-enhanced-developer-experience\\frontend\\src\\app\\repositories\\page.tsx": "41025148f22072a4058efdef17d1cdd0123f655fc4188840988adc4fc8d86106",
+    "ai-enhanced-developer-experience\\frontend\\src\\components\\ChatInterface.tsx": "88906bb0e58d2535585828392f3027b399a975fbd156555e74bc0d0230c0d0be",
+    "ai-enhanced-developer-experience\\frontend\\src\\components\\MarkdownMessage.tsx": "0c6b1cb4ed88232e207731e65ac3fcee1235c02a5ee5ee5fee141116a5c109e3",
+    "ai-enhanced-developer-experience\\frontend\\src\\components\\Navbar.tsx": "2ff42b2c8fe397f85d48e439c324f3c213f7d5979fae39fdbede0832c618ddc0",
+    "ai-enhanced-developer-experience\\frontend\\src\\components\\Snackbar.tsx": "097228acacbabbf5d537508c2086dd3e3fff5a15b910d6238e73981d903b7c0a",
+    "ai-enhanced-developer-experience\\frontend\\src\\components\\ui\\button.tsx": "77229b46b4446b55fd24a101743ceced0f41487889682e0ee5d8086930fe86e7",
+    "ai-enhanced-developer-experience\\frontend\\src\\context\\AppContext.tsx": "be6fa32b67da4ae6da32c375fc7f111bc6abee2c224e6f43304bf749edf0ebde",
+    "ai-enhanced-developer-experience\\frontend\\src\\lib\\config.ts": "5f21883f9351e0e368ae1b86b37e8231629ac927976f0b47f63815d1adc45218",
+    "ai-enhanced-developer-experience\\frontend\\src\\lib\\utils.ts": "74a147991a119f1c4cdc25a4d9b22713632fa32eb136e55ab6939b006d71b9d6",
+    "ai-enhanced-developer-experience\\sdk\\pyproject.toml": "7a8c4167c87df65c4786c76817161af35209af4e61903767e953de86f9c49970",
+    "ai-enhanced-developer-experience\\sdk\\pyrightconfig.json": "a60803e927a68d1fe34b34e94e4c8bd2c698305b0d2dca90c72bc054132ed40b",
+    "ai-enhanced-developer-experience\\sdk\\requirements.txt": "08036709ee0d54ccb0c7aeac750be53416471606a2fc298250c090b7290d4705",
+    "ai-enhanced-developer-experience\\sdk\\setup.py": "bd999a6780718085bf6775cdd291c260bfe9f72e12513ddaf956230f02c0454a",
+    "ai-enhanced-developer-experience\\sdk\\omnidev\\cli.py": "2eaf9cc128ecf55587c08bb1899b9dbd29de7a68fafa54f12bdaec20c91c859b",
+    "ai-enhanced-developer-experience\\sdk\\omnidev\\client.py": "6031497bfc0fd4ff7bab0c1c546179355fccd333c16730fbffb0ab8182f69dde",
+    "ai-enhanced-developer-experience\\sdk\\omnidev\\__init__.py": "fee25a3553cb9004f912f63c21ed359f5d7e6517aab7902bfdcd6d3c53878c3a",
+    "ai-enhanced-developer-experience\\sdk\\omnidev\\agents\\doctor.py": "7daad0e3f2a376ebe1cfa0b1fe973bf3e102834231fe87bedc747eeedabe3ee6",
+    "ai-enhanced-developer-experience\\sdk\\omnidev\\agents\\infra.py": "75ab49c332ebc37b36bf0f3815023c5d67f33c3a0c1694a73e4282928aff6ca9",
+    "ai-enhanced-developer-experience\\sdk\\omnidev\\agents\\reviewer.py": "e4a2966593191892a0eb6134dc75d4d5dbd8a336249a34393d4942d1664bc90d",
+    "ai-enhanced-developer-experience\\sdk\\omnidev\\agents\\__init__.py": "b69fd30f0134339d09aaeda44fb1d32c575d7a3e89ad9c60c73dab4faa00b8ef",
+    "./postcss.config.js": "47f2dff3208826bf663a9ca490b376a130a8153e0e8e713aed09b9f42289a3bd",
+    "./tailwind.config.js": "6ef4abcfb54a4515be46958a84e8b7bc6d14754dadb4176c2da49b34ab546845",
+    "./vite.config.ts": "4d36db3522a7b2dd10e0936e1004373c7ee65f10f7cd7920cd76410459c15a45",
+    "./src/App.tsx": "64fbd1a9b4d7b84e1ee4a48af1145133c8a38cce4d5d85ff33a363b5c4454348",
+    "./src/main.tsx": "6e9e5807fcbd48b75a96db5cbef36c996262196be42e6d4760dc86babbe61ad2",
+    "./src/supabase/client.ts": "d62aef4a19c0e49de49222c07ab08e4950b5bcbf46d0b99545f15dcb59606837",
+    "./src/types/index.ts": "0a57e6ed98add2a68c1dbced6178ce6c893a639754646899d4b05cbbfa005c88",
+    "./supabase/functions/review-code/index.ts": "7aee2144785f3ce1dfe4ccc56bbbb0ad0eb88b4464eab59e42fce8e281f8c51c"
+  },
+  "arch_nodes": [
+    {
+      "id": "frontend",
+      "label": "Next.js Frontend",
+      "type": "UI",
+      "path": "ai-enhanced-developer-experience/frontend/src",
+      "desc": "Next.js 14 App Router. Pages: / (Dashboard), /login, /monitoring, /onboarding, /devops, /repositories, /profile."
+    },
+    {
+      "id": "backend",
+      "label": "FastAPI Backend",
+      "type": "Server",
+      "path": "ai-enhanced-developer-experience/backend/main.py",
+      "desc": "FastAPI REST API. SQLite DB. Background task for repo cloning and ingestion. CORS open to all origins."
+    },
+    {
+      "id": "devops_agent",
+      "label": "DevOps Agent",
+      "type": "AI Agent",
+      "path": "ai-enhanced-developer-experience/backend/agents/devops_agent.py",
+      "desc": "Generates Docker/K8s/CI configs. Gemini 3.6 Flash with StructuredTool for sandbox testing. Self-heals on failure."
+    },
+    {
+      "id": "onboarding_agent",
+      "label": "Onboarding / RAG Agent",
+      "type": "AI Agent",
+      "path": "ai-enhanced-developer-experience/backend/agents/onboarding_agent.py",
+      "desc": "Ingests codebase into Chroma. RAG (k=5 retrieval) + Gemini 3.6 Flash chat."
+    },
+    {
+      "id": "sandbox_service",
+      "label": "Sandbox Service",
+      "type": "Service",
+      "path": "ai-enhanced-developer-experience/backend/services/sandbox_service.py",
+      "desc": "Spins Docker container (ubuntu:latest), mounts repo at /workspace, runs commands, returns stdout/stderr."
+    },
+    {
+      "id": "github_service",
+      "label": "GitHub Service",
+      "type": "Service",
+      "path": "ai-enhanced-developer-experience/backend/services/github_service.py",
+      "desc": "Fetches PRs and GitHub Actions runs via REST API. Bearer token from GITHUB_TOKEN env."
+    },
+    {
+      "id": "sdk_cli",
+      "label": "OmniDev CLI",
+      "type": "CLI",
+      "path": "ai-enhanced-developer-experience/sdk/omnidev/cli.py",
+      "desc": "Typer CLI. Commands: review, fix, infra, ask, status. Rich Markdown output."
+    },
+    {
+      "id": "sdk_client",
+      "label": "OmniDev Python Client",
+      "type": "SDK Client",
+      "path": "ai-enhanced-developer-experience/sdk/omnidev/client.py",
+      "desc": "HTTP wrapper. Methods: review_diff, fix_traceback, generate_infra, ask. Base URL from OMNIDEV_API_URL or localhost:8000."
+    },
+    {
+      "id": "sqlite",
+      "label": "SQLite DB",
+      "type": "Database",
+      "path": "ai-enhanced-developer-experience/backend/omnidev.db",
+      "desc": "Tables: users, repositories, chats, messages."
+    },
+    {
+      "id": "chroma",
+      "label": "Chroma Vector DB",
+      "type": "Database",
+      "path": "ai-enhanced-developer-experience/backend/chroma_db",
+      "desc": "Persistent vector store. One collection per repo (repo_<id>). Default: default_backend."
+    },
+    {
+      "id": "gemini",
+      "label": "Google Gemini API",
+      "type": "External AI",
+      "desc": "gemini-3.6-flash for LLM completions. models/gemini-embedding-001 for embeddings. Auth via GOOGLE_API_KEY."
+    },
+    {
+      "id": "docker",
+      "label": "Docker Engine",
+      "type": "External Service",
+      "desc": "Sandbox execution target. ubuntu:latest image with repo volume mount."
+    },
+    {
+      "id": "github_api",
+      "label": "GitHub REST API",
+      "type": "External Service",
+      "desc": "Source of PR list and Actions workflow run data."
+    }
+  ],
+  "arch_edges": [
+    {
+      "source": "frontend",
+      "target": "backend",
+      "relation": "HTTP",
+      "details": "Auth, Repos, Chats, DevOps, Onboarding, GitHub status endpoints"
+    },
+    {
+      "source": "sdk_cli",
+      "target": "sdk_client",
+      "relation": "calls",
+      "details": "review->review_diff, fix->fix_traceback, infra->generate_infra, ask->ask"
+    },
+    {
+      "source": "sdk_client",
+      "target": "backend",
+      "relation": "HTTP",
+      "details": "POST /api/onboarding/chat, POST /api/devops/generate"
+    },
+    {
+      "source": "backend",
+      "target": "sqlite",
+      "relation": "SQL",
+      "details": "CRUD on users, repositories, chats, messages"
+    },
+    {
+      "source": "backend",
+      "target": "devops_agent",
+      "relation": "invoke",
+      "details": "devops_agent.generate_infrastructure(message, repo_path)"
+    },
+    {
+      "source": "backend",
+      "target": "onboarding_agent",
+      "relation": "invoke",
+      "details": "onboarding_agent.ask_question() and ingest_codebase() in background task"
+    },
+    {
+      "source": "backend",
+      "target": "github_service",
+      "relation": "invoke",
+      "details": "get_pull_requests, get_action_runs, get_failed_run_logs"
+    },
+    {
+      "source": "devops_agent",
+      "target": "gemini",
+      "relation": "LLM call",
+      "details": "ChatGoogleGenerativeAI(gemini-3.6-flash) with bound StructuredTool"
+    },
+    {
+      "source": "devops_agent",
+      "target": "sandbox_service",
+      "relation": "tool call",
+      "details": "test_command_in_sandbox StructuredTool -> SandboxService.execute_command()"
+    },
+    {
+      "source": "onboarding_agent",
+      "target": "chroma",
+      "relation": "vector ops",
+      "details": "Chroma.from_documents() on ingest; as_retriever(k=5).invoke() on query"
+    },
+    {
+      "source": "onboarding_agent",
+      "target": "gemini",
+      "relation": "embed+LLM",
+      "details": "GoogleGenerativeAIEmbeddings(gemini-embedding-001) + ChatGoogleGenerativeAI"
+    },
+    {
+      "source": "sandbox_service",
+      "target": "docker",
+      "relation": "Docker SDK",
+      "details": "docker.from_env().containers.run() with volume mount, remove=True"
+    },
+    {
+      "source": "github_service",
+      "target": "github_api",
+      "relation": "HTTP",
+      "details": "GET /repos/{owner}/{name}/pulls and /actions/runs"
+    }
+  ],
+  "flows": {
+    "1_user_onboarding_flow": [
+      "User registers/logs in via frontend /login -> POST /api/auth/register or /login.",
+      "Backend stores user in SQLite users table.",
+      "User connects GitHub repo -> POST /api/repos with {owner, name, user_id}.",
+      "Backend saves repo to SQLite, schedules background task: clone_and_ingest_repo.",
+      "Background: git clone --depth 1 into backend/cloned_repos/{owner}_{name}.",
+      "Background: OnboardingAgent.ingest_codebase(repo_path, collection_name=repo_<id>).",
+      "Ingest: walks repo files (.py .js .ts .jsx .tsx .md etc), loads via TextLoader.",
+      "Ingest: chunks with RecursiveCharacterTextSplitter(chunk_size=1000, overlap=200).",
+      "Ingest: embeds via Gemini embedding-001, stores in Chroma persistent DB."
+    ],
+    "2_team_buddy_flow": [
+      "User opens /onboarding page, selects repo, types question.",
+      "Frontend: POST /api/chats (agent_type=onboarding), then POST /api/onboarding/chat.",
+      "Backend: looks up chat repo_id -> resolves collection_name=repo_<id>.",
+      "OnboardingAgent.ask_question(query, collection_name, context_name).",
+      "Chroma retriever: similarity search top 5 chunks.",
+      "Builds prompt: system+retrieved context + user query.",
+      "Gemini 3.6 Flash generates answer.",
+      "Answer saved as assistant message in SQLite, returned to frontend.",
+      "SDK CLI equivalent: omnidev ask <query> -> OmniDevClient.ask() -> same endpoint."
+    ],
+    "3_infra_builder_flow": [
+      "User opens /devops page or runs: omnidev infra <prompt>.",
+      "Frontend: POST /api/devops/generate with {message: prompt}.",
+      "DevOpsAgent.generate_infrastructure(request, repo_path).",
+      "Binds test_command_in_sandbox StructuredTool to Gemini 3.6 Flash.",
+      "LLM invoked with system prompt (DevOps expert) + user request.",
+      "If LLM returns tool_calls: executes each via SandboxService.",
+      "SandboxService: docker.containers.run(ubuntu:latest, cmd, volume=repo:/workspace).",
+      "Sandbox output appended as ToolMessage.",
+      "LLM re-invoked with full history including tool results (self-healing).",
+      "Final verified infra code returned and rendered as Markdown."
+    ],
+    "4_code_reviewer_flow": [
+      "Developer runs: omnidev review (or --staged).",
+      "SDK: get_git_diff() runs git diff HEAD.",
+      "OmniDevClient.review_diff(diff) -> POST /api/onboarding/chat with review prompt.",
+      "Backend routes to OnboardingAgent with code_reviewer context.",
+      "RAG retrieves relevant codebase context from Chroma.",
+      "Gemini generates code review (bugs/security/smells).",
+      "Rich Markdown output rendered in terminal."
+    ],
+    "5_pipeline_doctor_flow": [
+      "Developer runs: omnidev fix <path_to_log_file>.",
+      "SDK: read_log_file() reads CI/build failure log from disk.",
+      "OmniDevClient.fix_traceback(log) -> POST /api/onboarding/chat with fix prompt.",
+      "Backend routes to OnboardingAgent with pipeline_doctor context.",
+      "Gemini diagnoses error and generates a code patch.",
+      "Rich Markdown output rendered in terminal."
+    ],
+    "6_ci_monitoring_flow": [
+      "Frontend /monitoring page loads GitHub Actions status.",
+      "GET /api/github/status?repo_owner=X&repo_name=Y.",
+      "GitHubService.get_pull_requests() -> GitHub API /repos/{owner}/{name}/pulls.",
+      "GitHubService.get_action_runs() -> /repos/{owner}/{name}/actions/runs.",
+      "For failed runs: get_failed_run_logs(run_id) returns error details.",
+      "Top 5 PRs and top 5 workflow runs returned to frontend."
+    ]
+  },
+  "db_schema": {
+    "users": [
+      "id",
+      "username",
+      "password",
+      "full_name",
+      "avatar",
+      "created_at"
+    ],
+    "repositories": [
+      "id",
+      "user_id",
+      "owner",
+      "name"
+    ],
+    "chats": [
+      "id",
+      "user_id",
+      "repo_id",
+      "title",
+      "agent_type",
+      "created_at"
+    ],
+    "messages": [
+      "id",
+      "chat_id",
+      "role",
+      "content",
+      "timestamp"
+    ]
+  },
+  "api_endpoints": [
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "handler": "register_user"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "handler": "login_user"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/users/{user_id}/profile",
+      "handler": "update_user_profile"
+    },
+    {
+      "method": "POST",
+      "path": "/api/repos",
+      "handler": "add_repo + bg task: clone+ingest"
+    },
+    {
+      "method": "GET",
+      "path": "/api/repos/{user_id}",
+      "handler": "get_user_repos"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chats",
+      "handler": "get_chats (filter: agent_type, user_id)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chats",
+      "handler": "create_chat"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chats/{chat_id}/messages",
+      "handler": "get_chat_messages"
+    },
+    {
+      "method": "POST",
+      "path": "/api/devops/generate",
+      "handler": "devops_generate -> DevOpsAgent"
+    },
+    {
+      "method": "POST",
+      "path": "/api/onboarding/chat",
+      "handler": "onboarding_chat -> OnboardingAgent"
+    },
+    {
+      "method": "GET",
+      "path": "/api/github/status",
+      "handler": "github_status -> GitHubService"
+    }
+  ],
+  "sdk_commands": [
+    {
+      "cmd": "omnidev review [--staged]",
+      "desc": "Code review via git diff + OnboardingAgent RAG"
+    },
+    {
+      "cmd": "omnidev fix <log_file>",
+      "desc": "Pipeline Doctor: diagnose CI logs + generate patch"
+    },
+    {
+      "cmd": "omnidev infra <prompt>",
+      "desc": "Infra Builder: generate Docker/K8s/CI via DevOpsAgent"
+    },
+    {
+      "cmd": "omnidev ask <query>",
+      "desc": "Team Buddy: query codebase architecture via RAG"
+    },
+    {
+      "cmd": "omnidev status",
+      "desc": "Health check for FastAPI backend and Ollama"
+    }
+  ]
+}

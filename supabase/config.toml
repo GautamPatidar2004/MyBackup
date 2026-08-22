@@ -1,0 +1,20 @@
+# SentryGuard AI Supabase Local Configuration
+
+project_id = "zlhtdwcogjofjuipfbnd"
+
+[api]
+port = 54321
+
+[functions]
+
+[functions.github-integration]
+verify_jwt = false
+
+[functions.pull-request-diff]
+verify_jwt = false
+
+[functions.review-code]
+verify_jwt = false
+
+[functions.ai-router]
+verify_jwt = false
