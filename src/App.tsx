@@ -28,10 +28,10 @@ export default function App() {
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<WorkspaceTab>('dashboard');
   const [currentRepo, setCurrentRepo] = useState('ecommerce-platform');
+  const [currentOwner, setCurrentOwner] = useState('sentryguard-ai');
   const [currentBranch, setCurrentBranch] = useState('main');
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
-  // True once the GitHub provider token has been confirmed stored in user_tokens
   const [githubReady, setGithubReady] = useState(false);
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     const saved = localStorage.getItem('devx_theme');
@@ -45,29 +45,34 @@ export default function App() {
 
     const storeTokenAndMarkReady = async (s: Session | null) => {
       setSession(s);
+      // Extract GitHub username from session
+      if (s?.user) {
+        const ghUsername = s.user.user_metadata?.user_name
+          || s.user.user_metadata?.preferred_username
+          || s.user.email?.split('@')[0]
+          || 'sentryguard-ai';
+        setCurrentOwner(ghUsername);
+      }
+
       if (s?.provider_token) {
         try {
           await backendApi.github.storeToken(s.provider_token);
           setGithubReady(true);
         } catch {
-          // token save failed; still mark ready so UI shows an error rather than spinner
           setGithubReady(true);
         }
       } else if (s) {
-        // Already authenticated but provider_token cycled out (page reload scenario).
-        // Still mark ready — the DB token stored earlier will be used by the Edge Function.
         setGithubReady(true);
       } else {
         setGithubReady(false);
+        setCurrentOwner('sentryguard-ai');
       }
     };
 
-    // Initial session check
     supabase.auth.getSession().then(({ data: { session: s } }) => {
       storeTokenAndMarkReady(s);
     });
 
-    // Listen for future auth state changes (OAuth redirect, sign-out, etc.)
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, s) => {
       storeTokenAndMarkReady(s);
     });
@@ -98,6 +103,13 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  // Shared repo context for all workspaces
+  const repoContext = {
+    repoOwner: currentOwner,
+    repoName: currentRepo,
+    currentBranch,
+  };
+
   return (
     <div className="h-screen w-full flex overflow-hidden bg-[#f8f9ff] dark:bg-[#0b1c30] text-[#0b1c30] dark:text-[#f8f9ff]">
       <SideNavBar
@@ -126,26 +138,26 @@ export default function App() {
 
         <main className="flex-1 flex overflow-hidden relative">
           {activeTab === 'dashboard' && <DashboardWorkspace />}
+
           {activeTab === 'ai-chat' && (
             <div className="flex-1 p-6 overflow-hidden bg-[#f8f9ff] dark:bg-[#0b1c30] h-full flex flex-col">
-              <AIChat
-                repoOwner={session?.user?.user_metadata?.user_name || 'sentryguard-ai'}
-                repoName={currentRepo}
-                currentBranch={currentBranch}
-              />
+              <AIChat {...repoContext} />
             </div>
           )}
+
           {activeTab === 'repo-select' && (
             <RepoSelectWorkspace
               githubReady={githubReady}
               session={session}
-              onSelectRepo={(repo) => {
-                setCurrentRepo(repo);
+              onSelectRepo={(repoName, repoOwner) => {
+                setCurrentRepo(repoName);
+                if (repoOwner) setCurrentOwner(repoOwner);
                 setActiveTab('dashboard');
               }}
               onRequestAuth={() => setIsAuthOpen(true)}
             />
           )}
+
           {activeTab === 'github-integration' && (
             <GitHubIntegrationWorkspace
               githubReady={githubReady}
@@ -153,15 +165,37 @@ export default function App() {
               onRequestAuth={() => setIsAuthOpen(true)}
             />
           )}
+
           {activeTab === 'boilerplate' && <BoilerplateWorkspace />}
-          {activeTab === 'code-review' && <CodeReviewWorkspace />}
-          {activeTab === 'pr-review' && <PRReviewWorkspace />}
-          {activeTab === 'ai-fixes' && <AIFixWorkspace />}
-          {activeTab === 'test-generator' && <TestGeneratorWorkspace />}
+
+          {activeTab === 'code-review' && (
+            <CodeReviewWorkspace {...repoContext} />
+          )}
+
+          {activeTab === 'pr-review' && (
+            <PRReviewWorkspace {...repoContext} />
+          )}
+
+          {activeTab === 'ai-fixes' && (
+            <AIFixWorkspace {...repoContext} />
+          )}
+
+          {activeTab === 'test-generator' && (
+            <TestGeneratorWorkspace {...repoContext} />
+          )}
+
           {activeTab === 'cicd' && <CICDWorkspace />}
-          {activeTab === 'issue-explainer' && <IssueExplainerWorkspace />}
-          {activeTab === 'docs-generator' && <DocsGeneratorWorkspace />}
+
+          {activeTab === 'issue-explainer' && (
+            <IssueExplainerWorkspace {...repoContext} />
+          )}
+
+          {activeTab === 'docs-generator' && (
+            <DocsGeneratorWorkspace {...repoContext} />
+          )}
+
           {activeTab === 'deployments' && <DeploymentsWorkspace />}
+
           {activeTab === 'settings' && (
             <SettingsWorkspace
               darkMode={darkMode}

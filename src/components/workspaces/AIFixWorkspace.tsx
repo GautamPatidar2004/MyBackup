@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 
-export const AIFixWorkspace: React.FC = () => {
+interface AIFixProps { repoOwner?: string; repoName?: string; currentBranch?: string; }
+export const AIFixWorkspace: React.FC<AIFixProps> = (_props) => {
   const [isRunningTests, setIsRunningTests] = useState(false);
   const [testSuitePassed, setTestSuitePassed] = useState(true);
   const [isApplied, setIsApplied] = useState(false);

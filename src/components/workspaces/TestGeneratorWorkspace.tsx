@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { backendApi } from '../../services/backendApi';
 
-export const TestGeneratorWorkspace: React.FC = () => {
+interface TestGenProps { repoOwner?: string; repoName?: string; currentBranch?: string; }
+export const TestGeneratorWorkspace: React.FC<TestGenProps> = (_props) => {
   const [testType, setTestType] = useState('Unit Tests');
   const [framework, setFramework] = useState('Jest');
   const [coverageTargets, setCoverageTargets] = useState({

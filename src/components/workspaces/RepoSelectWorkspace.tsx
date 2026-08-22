@@ -4,7 +4,7 @@ import { backendApi } from '../../services/backendApi';
 import type { Session } from '@supabase/supabase-js';
 
 interface RepoSelectProps {
-  onSelectRepo?: (repoName: string) => void;
+  onSelectRepo?: (repoName: string, repoOwner?: string) => void;
   onRequestAuth?: () => void;
   githubReady?: boolean;
   session?: Session | null;
@@ -86,11 +86,15 @@ export const RepoSelectWorkspace: React.FC<RepoSelectProps> = ({
   });
 
   if (indexingRepo) {
+    // indexingRepo may be "owner/name" or just "name"
+    const [parsedOwner, parsedName] = indexingRepo.includes('/')
+      ? indexingRepo.split('/', 2)
+      : [undefined, indexingRepo];
     return (
       <RepoIndexingWorkspace
-        repoName={indexingRepo}
+        repoName={parsedName}
         onComplete={() => {
-          if (onSelectRepo) onSelectRepo(indexingRepo);
+          if (onSelectRepo) onSelectRepo(parsedName, parsedOwner);
         }}
       />
     );
@@ -244,7 +248,7 @@ export const RepoSelectWorkspace: React.FC<RepoSelectProps> = ({
             {(filtered.length > 0 ? filtered : repos).map((repo) => (
               <div
                 key={repo.name}
-                onClick={() => setIndexingRepo(repo.name)}
+                onClick={() => setIndexingRepo(`${repo.owner}/${repo.name}`)}
                 className="group bg-white dark:bg-[#112238] border border-[#bdcaba] dark:border-[#2d4563] rounded-xl p-5 hover:border-[#006b2c] dark:hover:border-[#62df7d] hover:shadow-lg transition-all cursor-pointer flex flex-col justify-between"
               >
                 <div>

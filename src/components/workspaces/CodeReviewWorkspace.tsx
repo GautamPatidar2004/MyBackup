@@ -11,7 +11,13 @@ interface CodeReviewIssue {
   ignored: boolean;
 }
 
-export const CodeReviewWorkspace: React.FC = () => {
+interface CodeReviewProps {
+  repoOwner?: string;
+  repoName?: string;
+  currentBranch?: string;
+}
+
+export const CodeReviewWorkspace: React.FC<CodeReviewProps> = (_props) => {
   const [activeFile, setActiveFile] = useState('UserService.js');
   const [isRunningReview, setIsRunningReview] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);

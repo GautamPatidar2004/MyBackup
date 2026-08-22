@@ -15,7 +15,17 @@ interface PRItem {
   head_sha?: string;
 }
 
-export const PRReviewWorkspace: React.FC = () => {
+interface PRReviewProps {
+  repoOwner?: string;
+  repoName?: string;
+  currentBranch?: string;
+}
+
+export const PRReviewWorkspace: React.FC<PRReviewProps> = ({
+  repoOwner = 'sentryguard-ai',
+  repoName = 'ecommerce-platform',
+  currentBranch = 'main',
+}) => {
   const [selectedPrId, setSelectedPrId] = useState<number>(42);
   const [activeTab, setActiveTab] = useState<'overview' | 'files' | 'ai-review'>('ai-review');
   const [searchQuery, setSearchQuery] = useState('');
@@ -77,7 +87,7 @@ export const PRReviewWorkspace: React.FC = () => {
 
   // 1. Fetch PRs from GitHub Integration Backend
   useEffect(() => {
-    backendApi.github.listPrs('ecommerce-platform', 'ecommerce-platform')
+    backendApi.github.listPrs(repoOwner, repoName)
       .then((prs) => {
         if (prs && prs.length > 0) {
           const mapped: PRItem[] = prs.map((p) => ({
@@ -98,19 +108,19 @@ export const PRReviewWorkspace: React.FC = () => {
       .catch(() => {
         // Keeps rich fallback demo PRs when offline
       });
-  }, []);
+  }, [repoOwner, repoName]);
 
   // 2. Fetch Diff when PR is selected
   useEffect(() => {
     setDiffLoading(true);
-    backendApi.diff.fetchPrDiff('ecommerce-platform', 'ecommerce-platform', selectedPr.id)
+    backendApi.diff.fetchPrDiff(repoOwner, repoName, selectedPr.id)
       .then(({ files, metadata }) => {
         setPrDiffFiles(files);
         setDiffMetadata(metadata);
       })
       .catch(() => {})
       .finally(() => setDiffLoading(false));
-  }, [selectedPrId]);
+  }, [selectedPrId, repoOwner, repoName]);
 
   // 3. Trigger Real AI Review
   const handleTriggerAIReview = async () => {
@@ -135,7 +145,7 @@ export const PRReviewWorkspace: React.FC = () => {
       const newReview: Review = {
         id: reviewData.reviewId,
         repositoryId: 'repo-1',
-        repositoryName: 'ecommerce-platform',
+        repositoryName: repoName,
         branch: selectedPr.branch,
         status: 'completed',
         score: reviewData.riskLevel === 'LOW' ? 95 : (reviewData.riskLevel === 'MEDIUM' ? 80 : 55),
@@ -525,9 +535,9 @@ export const PRReviewWorkspace: React.FC = () => {
                 prNumber={selectedPr.id}
                 prTitle={selectedPr.title}
                 diffContext={prDiffFiles.map(f => `${f.filePath} (+${f.additions}, -${f.deletions})`).join(', ')}
-                repoOwner="sentryguard-ai"
-                repoName="ecommerce-platform"
-                currentBranch={selectedPr.branch}
+                repoOwner={repoOwner}
+                repoName={repoName}
+                currentBranch={selectedPr.branch || currentBranch}
                 onClose={() => setIsAiChatOpen(false)}
               />
             </div>

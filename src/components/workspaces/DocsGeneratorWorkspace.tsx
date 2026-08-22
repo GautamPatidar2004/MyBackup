@@ -8,7 +8,8 @@ interface DocItem {
   selected: boolean;
 }
 
-export const DocsGeneratorWorkspace: React.FC = () => {
+interface DocsGenProps { repoOwner?: string; repoName?: string; currentBranch?: string; }
+export const DocsGeneratorWorkspace: React.FC<DocsGenProps> = (_props) => {
   const [docList, setDocList] = useState<DocItem[]>([
     { id: 'readme', name: 'README.md', desc: 'Project overview and quickstart.', selected: true },
     { id: 'api', name: 'API_Documentation.md', desc: 'Endpoints, requests, and responses.', selected: false },

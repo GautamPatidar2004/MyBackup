@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { backendApi } from '../../services/backendApi';
 
-export const IssueExplainerWorkspace: React.FC = () => {
+interface IssueExplainerProps { repoOwner?: string; repoName?: string; currentBranch?: string; }
+export const IssueExplainerWorkspace: React.FC<IssueExplainerProps> = (_props) => {
   const [issueQuery, setIssueQuery] = useState(
     'Why is AuthService throwing 401 on valid token refresh during network latency spikes?'
   );

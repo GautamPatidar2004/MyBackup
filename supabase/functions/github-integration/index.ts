@@ -7,7 +7,6 @@ const corsHeaders = {
 };
 
 serve(async (req) => {
-  // Handle CORS preflight
   if (req.method === 'OPTIONS') {
     return new Response('ok', { headers: corsHeaders });
   }
@@ -25,29 +24,23 @@ serve(async (req) => {
     const supabaseUrl = Deno.env.get('SUPABASE_URL') || '';
     const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || '';
 
-    // Parse requested action and payload
     const body = await req.json().catch(() => ({}));
     const { action, owner, repo, providerToken } = body;
 
-    // If local dev placeholders are active or config is missing, return high-quality mock data
     const isMockMode = !supabaseUrl || !supabaseServiceKey || supabaseUrl.includes('placeholder-url');
-
     if (isMockMode) {
-      return handleMockActions(action, owner, repo);
+      return handleMockActions(action, owner, repo, body);
     }
 
-    // Initialize Supabase Admin Client for Auth schema
     const supabaseAdmin = createClient(supabaseUrl, supabaseServiceKey, {
       db: { schema: 'auth' },
       auth: { persistSession: false }
     });
 
-    // Initialize Supabase Admin Client for Public schema
     const supabasePublicAdmin = createClient(supabaseUrl, supabaseServiceKey, {
       auth: { persistSession: false }
     });
 
-    // 1. Authenticate User JWT
     const { data: { user }, error: userError } = await supabaseAdmin.auth.getUser(token);
     if (userError || !user) {
       return new Response(JSON.stringify({ error: 'Invalid user session' }), {
@@ -56,7 +49,7 @@ serve(async (req) => {
       });
     }
 
-    // Handle store-token action
+    // ── store-token ──────────────────────────────────────────────────────────
     if (action === 'store-token') {
       if (!providerToken) {
         return new Response(JSON.stringify({ error: 'Missing providerToken' }), {
@@ -86,7 +79,7 @@ serve(async (req) => {
       });
     }
 
-    // 2. Query public.user_tokens for GitHub OAuth token
+    // ── Retrieve stored GitHub token ─────────────────────────────────────────
     const { data: tokenData, error: tokenError } = await supabasePublicAdmin
       .from('user_tokens')
       .select('github_token')
@@ -94,7 +87,6 @@ serve(async (req) => {
       .maybeSingle();
 
     if (tokenError || !tokenData || !tokenData.github_token) {
-      // If user does not have a stored token, return GITHUB_NOT_CONNECTED
       return new Response(JSON.stringify({
         error: 'GitHub account not connected. Please login via GitHub OAuth.',
         code: 'GITHUB_NOT_CONNECTED'
@@ -105,19 +97,21 @@ serve(async (req) => {
     }
 
     const githubAccessToken = tokenData.github_token;
+    const ghHeaders = {
+      'Authorization': `Bearer ${githubAccessToken}`,
+      'Accept': 'application/vnd.github.v3+json',
+      'User-Agent': 'DevX-AI-Copilot'
+    };
 
-    // 3. Perform GitHub API requests
+    // ── list-repos ────────────────────────────────────────────────────────────
     if (action === 'list-repos') {
-      const response = await fetch('https://api.github.com/user/repos?per_page=100&sort=updated', {
-        headers: {
-          'Authorization': `Bearer ${githubAccessToken}`,
-          'Accept': 'application/vnd.github.v3+json',
-          'User-Agent': 'SentryGuardAI'
-        }
+      const response = await fetch('https://api.github.com/user/repos?per_page=100&sort=updated&affiliation=owner,collaborator', {
+        headers: ghHeaders
       });
 
       if (!response.ok) {
-        throw new Error(`GitHub API returned status ${response.status}`);
+        const errText = await response.text();
+        throw new Error(`GitHub API error ${response.status}: ${errText}`);
       }
 
       const repos = await response.json();
@@ -126,7 +120,7 @@ serve(async (req) => {
         name: r.name,
         owner: r.owner.login,
         full_name: r.full_name,
-        description: r.description,
+        description: r.description || '',
         url: r.html_url
       }));
 
@@ -134,26 +128,23 @@ serve(async (req) => {
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
         status: 200,
       });
-    } 
-    
+    }
+
+    // ── list-prs ──────────────────────────────────────────────────────────────
     if (action === 'list-prs') {
       if (!owner || !repo) {
-        return new Response(JSON.stringify({ error: 'Missing owner or repo parameter' }), {
+        return new Response(JSON.stringify({ error: 'Missing owner or repo' }), {
           headers: { ...corsHeaders, 'Content-Type': 'application/json' },
           status: 400,
         });
       }
 
-      const response = await fetch(`https://api.github.com/repos/${owner}/${repo}/pulls?state=open`, {
-        headers: {
-          'Authorization': `Bearer ${githubAccessToken}`,
-          'Accept': 'application/vnd.github.v3+json',
-          'User-Agent': 'SentryGuardAI'
-        }
+      const response = await fetch(`https://api.github.com/repos/${owner}/${repo}/pulls?state=open&per_page=50`, {
+        headers: ghHeaders
       });
 
       if (!response.ok) {
-        throw new Error(`GitHub API returned status ${response.status}`);
+        throw new Error(`GitHub API error ${response.status}`);
       }
 
       const prs = await response.json();
@@ -174,133 +165,206 @@ serve(async (req) => {
       });
     }
 
+    // ── init-workspace ────────────────────────────────────────────────────────
+    // Using GitHub API — no git CLI needed.
+    // Just verify repository is accessible, return success.
     if (action === 'init-workspace') {
-      const { pullNumber, branch } = body;
       if (!owner || !repo) {
-        return new Response(JSON.stringify({ error: 'Missing owner or repo parameter' }), {
+        return new Response(JSON.stringify({ error: 'Missing owner or repo' }), {
           headers: { ...corsHeaders, 'Content-Type': 'application/json' },
           status: 400,
         });
       }
-      
-      const workspaceId = pullNumber ? `${owner}_${repo}_pr_${pullNumber}` : `${owner}_${repo}_${branch || 'main'}`;
-      const tempBase = Deno.env.get("TEMP") || Deno.env.get("TMP") || "/tmp";
-      const workspaceDir = `${tempBase.replace(/\\/g, '/')}/sentryguard_repos/${workspaceId}`;
-      
-      let needsClone = true;
-      try {
-        const stat = await Deno.stat(workspaceDir);
-        if (stat.isDirectory) {
-          needsClone = false;
-        }
-      } catch (e) {
-        // Does not exist, needs clone
-      }
 
-      try {
-        await Deno.mkdir(`${tempBase.replace(/\\/g, '/')}/sentryguard_repos`, { recursive: true });
-      } catch (e) {}
-      
-      if (needsClone) {
-        const cloneCmd = new Deno.Command("git", {
-          args: ["clone", `https://x-access-token:${githubAccessToken}@github.com/${owner}/${repo}.git`, workspaceDir]
-        });
-        const cloneRes = await cloneCmd.output();
-        if (!cloneRes.success) {
-          try { await Deno.remove(workspaceDir, { recursive: true }); } catch (e) {}
-          return new Response(JSON.stringify({ error: 'Git clone failed', details: new TextDecoder().decode(cloneRes.stderr) }), { status: 500, headers: corsHeaders });
-        }
-      }
-      
-      if (pullNumber) {
-        const fetchCmd = new Deno.Command("git", {
-          args: ["fetch", "-f", "origin", `pull/${pullNumber}/head:pr-${pullNumber}`],
-          cwd: workspaceDir
-        });
-        await fetchCmd.output();
+      const { branch, pullNumber } = body;
+      const ref = pullNumber ? `pull/${pullNumber}/head` : (branch || 'HEAD');
 
-        const checkoutCmd = new Deno.Command("git", {
-          args: ["checkout", "-f", `pr-${pullNumber}`],
-          cwd: workspaceDir
-        });
-        await checkoutCmd.output();
-      }
-
-      return new Response(JSON.stringify({ success: true, message: 'Workspace ready' }), { status: 200, headers: corsHeaders });
-    }
-
-    if (action === 'search-repo') {
-      const { pullNumber, branch, query } = body;
-      const tempBase = Deno.env.get("TEMP") || Deno.env.get("TMP") || "/tmp";
-      const workspaceId = pullNumber ? `${owner}_${repo}_pr_${pullNumber}` : `${owner}_${repo}_${branch || 'main'}`;
-      const workspaceDir = `${tempBase.replace(/\\/g, '/')}/sentryguard_repos/${workspaceId}`;
-      
-      const grepCmd = new Deno.Command("git", {
-        args: ["grep", "-i", "-l", query],
-        cwd: workspaceDir
+      // Verify repo is accessible
+      const repoRes = await fetch(`https://api.github.com/repos/${owner}/${repo}`, {
+        headers: ghHeaders
       });
-      const grepRes = await grepCmd.output();
-      
-      if (!grepRes.success) {
-        return new Response(JSON.stringify({ success: true, data: [] }), { status: 200, headers: corsHeaders });
+
+      if (!repoRes.ok) {
+        return new Response(JSON.stringify({ error: `Repository ${owner}/${repo} not accessible (${repoRes.status})` }), {
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+          status: 400,
+        });
       }
-      
-      const output = new TextDecoder().decode(grepRes.stdout).trim();
-      const files = output ? output.split('\n') : [];
-      return new Response(JSON.stringify({ success: true, data: files }), { status: 200, headers: corsHeaders });
+
+      return new Response(JSON.stringify({ success: true, message: 'Workspace ready', ref }), {
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        status: 200,
+      });
     }
 
+    // ── get-tree ──────────────────────────────────────────────────────────────
+    // Uses GitHub Git Trees API (recursive) — works on Supabase Edge Functions.
+    if (action === 'get-tree') {
+      if (!owner || !repo) {
+        return new Response(JSON.stringify({ error: 'Missing owner or repo' }), {
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+          status: 400,
+        });
+      }
+
+      const { branch, pullNumber } = body;
+
+      // Determine the ref to use
+      let sha = branch || 'HEAD';
+
+      if (pullNumber) {
+        // Get PR head SHA
+        const prRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/pulls/${pullNumber}`, {
+          headers: ghHeaders
+        });
+        if (prRes.ok) {
+          const prData = await prRes.json();
+          sha = prData.head.sha;
+        }
+      } else {
+        // Get default branch SHA
+        const repoRes = await fetch(`https://api.github.com/repos/${owner}/${repo}`, {
+          headers: ghHeaders
+        });
+        if (repoRes.ok) {
+          const repoData = await repoRes.json();
+          const defaultBranch = branch || repoData.default_branch || 'main';
+          const branchRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/branches/${defaultBranch}`, {
+            headers: ghHeaders
+          });
+          if (branchRes.ok) {
+            const branchData = await branchRes.json();
+            sha = branchData.commit.sha;
+          }
+        }
+      }
+
+      // Get recursive file tree
+      const treeRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/trees/${sha}?recursive=1`, {
+        headers: ghHeaders
+      });
+
+      if (!treeRes.ok) {
+        return new Response(JSON.stringify({ error: `Failed to get repository tree (${treeRes.status})` }), {
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+          status: 500,
+        });
+      }
+
+      const treeData = await treeRes.json();
+      // Filter to blobs (files) only, exclude .git internals and binaries
+      const filePaths = (treeData.tree || [])
+        .filter((item: any) => item.type === 'blob')
+        .map((item: any) => item.path)
+        .filter((p: string) => !p.startsWith('.git/') && !p.match(/\.(png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf|eot|mp4|mp3|pdf|zip|tar|gz|lock)$/i))
+        .slice(0, 500); // cap at 500 files
+
+      return new Response(JSON.stringify({ success: true, data: filePaths }), {
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        status: 200,
+      });
+    }
+
+    // ── get-file ──────────────────────────────────────────────────────────────
+    // Uses GitHub Contents API — works on Supabase Edge Functions.
     if (action === 'get-file') {
-      const { pullNumber, branch, path: filePath } = body;
+      const { path: filePath, branch, pullNumber } = body;
       if (!owner || !repo || !filePath) {
-        return new Response(JSON.stringify({ error: 'Missing owner, repo, or path parameter' }), { status: 400, headers: corsHeaders });
+        return new Response(JSON.stringify({ error: 'Missing owner, repo, or path' }), {
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+          status: 400,
+        });
       }
 
       if (filePath.includes('..') || filePath.startsWith('/')) {
-        return new Response(JSON.stringify({ error: 'Invalid path: path traversal detected' }), { status: 400, headers: corsHeaders });
+        return new Response(JSON.stringify({ error: 'Invalid path: path traversal detected' }), {
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+          status: 400,
+        });
       }
 
-      const tempBase = Deno.env.get("TEMP") || Deno.env.get("TMP") || "/tmp";
-      const workspaceId = pullNumber ? `${owner}_${repo}_pr_${pullNumber}` : `${owner}_${repo}_${branch || 'main'}`;
-      const workspaceDir = `${tempBase.replace(/\\/g, '/')}/sentryguard_repos/${workspaceId}`;
-      const fullPath = `${workspaceDir}/${filePath}`;
-
-      try {
-        const content = await Deno.readTextFile(fullPath);
-        return new Response(JSON.stringify({ success: true, data: content }), {
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          status: 200,
+      let ref = branch || 'HEAD';
+      if (pullNumber) {
+        const prRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/pulls/${pullNumber}`, {
+          headers: ghHeaders
         });
-      } catch (err) {
+        if (prRes.ok) {
+          const prData = await prRes.json();
+          ref = prData.head.sha;
+        }
+      }
+
+      const contentsRes = await fetch(
+        `https://api.github.com/repos/${owner}/${repo}/contents/${encodeURIComponent(filePath)}?ref=${ref}`,
+        { headers: ghHeaders }
+      );
+
+      if (!contentsRes.ok) {
         return new Response(JSON.stringify({ success: true, data: null, error: 'File not found' }), {
           headers: { ...corsHeaders, 'Content-Type': 'application/json' },
           status: 200,
         });
       }
+
+      const contentsData = await contentsRes.json();
+
+      // GitHub returns content as base64-encoded string
+      if (contentsData.encoding === 'base64' && contentsData.content) {
+        // Deno atob handles base64 decoding
+        const decoded = atob(contentsData.content.replace(/\n/g, ''));
+        return new Response(JSON.stringify({ success: true, data: decoded }), {
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+          status: 200,
+        });
+      }
+
+      // Large files: use download_url
+      if (contentsData.download_url) {
+        const dlRes = await fetch(contentsData.download_url);
+        const text = await dlRes.text();
+        return new Response(JSON.stringify({ success: true, data: text }), {
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+          status: 200,
+        });
+      }
+
+      return new Response(JSON.stringify({ success: true, data: null, error: 'Could not decode file content' }), {
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        status: 200,
+      });
     }
 
-    if (action === 'get-tree') {
-      const { pullNumber, branch } = body;
-      if (!owner || !repo) {
-        return new Response(JSON.stringify({ error: 'Missing owner or repo parameter' }), { status: 400, headers: corsHeaders });
+    // ── search-repo ────────────────────────────────────────────────────────────
+    // Uses GitHub Code Search API.
+    if (action === 'search-repo') {
+      const { query, branch } = body;
+      if (!owner || !repo || !query) {
+        return new Response(JSON.stringify({ success: true, data: [] }), {
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+          status: 200,
+        });
       }
 
-      const tempBase = Deno.env.get("TEMP") || Deno.env.get("TMP") || "/tmp";
-      const workspaceId = pullNumber ? `${owner}_${repo}_pr_${pullNumber}` : `${owner}_${repo}_${branch || 'main'}`;
-      const workspaceDir = `${tempBase.replace(/\\/g, '/')}/sentryguard_repos/${workspaceId}`;
-      const lsCmd = new Deno.Command("git", {
-        args: ["ls-tree", "-r", "--name-only", "HEAD"],
-        cwd: workspaceDir
+      const searchUrl = `https://api.github.com/search/code?q=${encodeURIComponent(query)}+repo:${owner}/${repo}&per_page=10`;
+      const searchRes = await fetch(searchUrl, {
+        headers: { ...ghHeaders, 'Accept': 'application/vnd.github.v3+json' }
       });
-      
-      const lsRes = await lsCmd.output();
-      if (!lsRes.success) {
-        return new Response(JSON.stringify({ error: 'Git ls-tree failed' }), { status: 500, headers: corsHeaders });
+
+      if (!searchRes.ok) {
+        // Fallback: return empty (search API has rate limits)
+        return new Response(JSON.stringify({ success: true, data: [] }), {
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+          status: 200,
+        });
       }
-      
-      const output = new TextDecoder().decode(lsRes.stdout).trim();
-      const filePaths = output ? output.split('\n') : [];
-      return new Response(JSON.stringify({ success: true, data: filePaths }), { status: 200, headers: corsHeaders });
+
+      const searchData = await searchRes.json();
+      const filePaths = (searchData.items || []).map((item: any) => item.path);
+
+      return new Response(JSON.stringify({ success: true, data: filePaths }), {
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        status: 200,
+      });
     }
 
     return new Response(JSON.stringify({ error: `Unknown action: ${action}` }), {
@@ -316,124 +380,61 @@ serve(async (req) => {
   }
 });
 
-// Helper for Mock Data Fallback when Supabase / GitHub credentials are not configured locally
-function handleMockActions(action: string, owner?: string, repo?: string) {
+// ── Mock Data Fallback ─────────────────────────────────────────────────────────
+function handleMockActions(action: string, owner?: string, repo?: string, body?: any) {
   if (action === 'list-repos') {
-    const mockRepos = [
-      {
-        github_repo_id: 101,
-        name: 'sentryguard-agent',
-        owner: 'sentryguard-ai',
-        full_name: 'sentryguard-ai/sentryguard-agent',
-        description: 'Core analysis pipeline for static vulnerability detection.',
-        url: 'https://github.com/sentryguard-ai/sentryguard-agent'
-      },
-      {
-        github_repo_id: 102,
-        name: 'react-auth-provider',
-        owner: 'octocat',
-        full_name: 'octocat/react-auth-provider',
-        description: 'Simple reusable OAuth provider context for web components.',
-        url: 'https://github.com/octocat/react-auth-provider'
-      },
-      {
-        github_repo_id: 103,
-        name: 'security-benchmarks',
-        owner: 'sentryguard-ai',
-        full_name: 'sentryguard-ai/security-benchmarks',
-        description: 'Static suites for security check audits.',
-        url: 'https://github.com/sentryguard-ai/security-benchmarks'
-      }
-    ];
-
-    return new Response(JSON.stringify({ success: true, data: mockRepos, isMock: true }), {
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      status: 200,
-    });
+    return new Response(JSON.stringify({
+      success: true, isMock: true, data: [
+        { github_repo_id: 101, name: 'sentryguard-agent', owner: 'sentryguard-ai', full_name: 'sentryguard-ai/sentryguard-agent', description: 'Core analysis pipeline', url: 'https://github.com/sentryguard-ai/sentryguard-agent' },
+        { github_repo_id: 102, name: 'react-auth-provider', owner: 'octocat', full_name: 'octocat/react-auth-provider', description: 'Simple OAuth provider', url: 'https://github.com/octocat/react-auth-provider' },
+      ]
+    }), { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 200 });
   }
 
   if (action === 'list-prs') {
-    const selectedRepo = repo || 'sentryguard-agent';
-    const selectedOwner = owner || 'sentryguard-ai';
-
-    const mockPRs = [
-      {
-        github_pr_id: 201,
-        number: 4,
-        title: 'feat: Add AST parsers for TypeScript files',
-        state: 'open',
-        author: 'developer-jane',
-        source_branch: 'feat/ast-parsers',
-        target_branch: 'main',
-        head_sha: 'a5d3f820c8b66e1c9e4210d3f274a2b9f36c5b9d'
-      },
-      {
-        github_pr_id: 202,
-        number: 7,
-        title: 'fix: Patch memory leaks in file scanner task',
-        state: 'open',
-        author: 'bugfixer-bob',
-        source_branch: 'fix/scan-leaks',
-        target_branch: 'main',
-        head_sha: '7f9c2d1b8e0a4f5c6d7e8f9a0b1c2d3e4f5a6b7c'
-      }
-    ];
-
-    return new Response(JSON.stringify({ success: true, data: mockPRs, isMock: true }), {
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      status: 200,
-    });
+    return new Response(JSON.stringify({
+      success: true, isMock: true, data: [
+        { github_pr_id: 201, number: 4, title: 'feat: Add AST parsers', state: 'open', author: 'developer-jane', source_branch: 'feat/ast-parsers', target_branch: 'main', head_sha: 'abc123' },
+      ]
+    }), { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 200 });
   }
 
   if (action === 'init-workspace') {
-    return new Response(JSON.stringify({ success: true, message: 'Mock Workspace created', isMock: true }), {
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      status: 200,
+    return new Response(JSON.stringify({ success: true, message: 'Mock Workspace ready', isMock: true }), {
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 200
+    });
+  }
+
+  if (action === 'get-tree') {
+    return new Response(JSON.stringify({
+      success: true, isMock: true, data: [
+        'package.json', 'tsconfig.json', 'README.md', 'index.html',
+        'src/main.tsx', 'src/App.tsx', 'src/components/Auth.tsx',
+        'src/services/UserService.ts', 'src/services/AuthService.ts',
+        'src/controllers/paymentController.ts', 'src/controllers/authController.ts',
+        'src/models/User.ts', 'src/config/database.ts'
+      ]
+    }), { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 200 });
+  }
+
+  if (action === 'get-file') {
+    const filePath = body?.path || '';
+    let content = `// Mock content for: ${filePath}\nconsole.log("Mock file loaded");`;
+    if (filePath.includes('package.json')) {
+      content = JSON.stringify({ name: repo || 'mock-repo', version: '1.0.0', dependencies: { express: '^4.19.2', react: '^18.0.0' } }, null, 2);
+    }
+    return new Response(JSON.stringify({ success: true, data: content, isMock: true }), {
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 200
     });
   }
 
   if (action === 'search-repo') {
-    return new Response(JSON.stringify({ success: true, data: ['src/App.tsx', 'src/api/auth.ts'], isMock: true }), {
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      status: 200,
-    });
-  }
-
-  if (action === 'get-file') {
-    const { path } = body as any;
-    if (path === 'index.html' || path === 'package.json' || (path && path.startsWith('src/'))) {
-      return new Response(JSON.stringify({ success: true, data: `// Mock content for ${path}\nconsole.log("Mock");`, isMock: true }), {
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        status: 200,
-      });
-    } else {
-      return new Response(JSON.stringify({ success: true, data: null, error: 'File not found', isMock: true }), {
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-        status: 200,
-      });
-    }
-  }
-
-  if (action === 'get-tree') {
-    const mockPaths = [
-      'index.html',
-      'package.json',
-      'src/App.tsx',
-      'src/main.tsx',
-      'src/components/Auth.tsx',
-      'src/components/AIChat.tsx',
-      'src/components/Navbar.tsx',
-      'src/api/auth.ts',
-      'src/controllers/authController.ts'
-    ];
-    return new Response(JSON.stringify({ success: true, data: mockPaths, isMock: true }), {
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      status: 200,
+    return new Response(JSON.stringify({ success: true, data: ['src/App.tsx', 'src/services/AuthService.ts'], isMock: true }), {
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 200
     });
   }
 
   return new Response(JSON.stringify({ error: `Mock action not found: ${action}` }), {
-    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    status: 400,
+    headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 400
   });
 }
