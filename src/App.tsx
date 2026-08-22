@@ -21,7 +21,6 @@ import { IssueExplainerWorkspace } from './components/workspaces/IssueExplainerW
 import { DocsGeneratorWorkspace } from './components/workspaces/DocsGeneratorWorkspace';
 import { DeploymentsWorkspace } from './components/workspaces/DeploymentsWorkspace';
 import { SettingsWorkspace } from './components/workspaces/SettingsWorkspace';
-
 import AIChat from './components/AIChat';
 
 export default function App() {
@@ -32,6 +31,8 @@ export default function App() {
   const [currentBranch, setCurrentBranch] = useState('main');
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
+  // True once the GitHub provider token has been confirmed stored in user_tokens
+  const [githubReady, setGithubReady] = useState(false);
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     const saved = localStorage.getItem('devx_theme');
     if (saved === 'dark') return true;
@@ -39,30 +40,41 @@ export default function App() {
     return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   });
 
-  // Supabase Auth session listener & OAuth token auto-store
   useEffect(() => {
-    if (isSupabaseConfigured) {
-      supabase.auth.getSession().then(({ data: { session } }) => {
-        setSession(session);
-        if (session?.provider_token) {
-          backendApi.github.storeToken(session.provider_token).catch(() => {});
-        }
-      });
+    if (!isSupabaseConfigured) return;
 
-      const {
-        data: { subscription },
-      } = supabase.auth.onAuthStateChange((_event, session) => {
-        setSession(session);
-        if (session?.provider_token) {
-          backendApi.github.storeToken(session.provider_token).catch(() => {});
+    const storeTokenAndMarkReady = async (s: Session | null) => {
+      setSession(s);
+      if (s?.provider_token) {
+        try {
+          await backendApi.github.storeToken(s.provider_token);
+          setGithubReady(true);
+        } catch {
+          // token save failed; still mark ready so UI shows an error rather than spinner
+          setGithubReady(true);
         }
-      });
+      } else if (s) {
+        // Already authenticated but provider_token cycled out (page reload scenario).
+        // Still mark ready — the DB token stored earlier will be used by the Edge Function.
+        setGithubReady(true);
+      } else {
+        setGithubReady(false);
+      }
+    };
 
-      return () => subscription.unsubscribe();
-    }
+    // Initial session check
+    supabase.auth.getSession().then(({ data: { session: s } }) => {
+      storeTokenAndMarkReady(s);
+    });
+
+    // Listen for future auth state changes (OAuth redirect, sign-out, etc.)
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, s) => {
+      storeTokenAndMarkReady(s);
+    });
+
+    return () => subscription.unsubscribe();
   }, []);
 
-  // Sync dark class with document element & localStorage
   useEffect(() => {
     if (darkMode) {
       document.documentElement.classList.add('dark');
@@ -75,7 +87,6 @@ export default function App() {
     }
   }, [darkMode]);
 
-  // Global keyboard shortcuts (Cmd+K / Ctrl+K)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
@@ -89,7 +100,6 @@ export default function App() {
 
   return (
     <div className="h-screen w-full flex overflow-hidden bg-[#f8f9ff] dark:bg-[#0b1c30] text-[#0b1c30] dark:text-[#f8f9ff]">
-      {/* Side Navigation Bar */}
       <SideNavBar
         activeTab={activeTab}
         onTabChange={(tab) => {
@@ -100,9 +110,7 @@ export default function App() {
         onCloseMobile={() => setIsMobileNavOpen(false)}
       />
 
-      {/* Main Content View Wrapper (Offset by 250px on desktop) */}
       <div className="flex-1 ml-0 lg:ml-[250px] flex flex-col h-screen min-w-0 overflow-hidden">
-        {/* Top App Bar */}
         <TopAppBar
           currentRepo={currentRepo}
           onRepoChange={setCurrentRepo}
@@ -116,13 +124,12 @@ export default function App() {
           onOpenAuth={() => setIsAuthOpen(true)}
         />
 
-        {/* Dynamic Workspace Container */}
         <main className="flex-1 flex overflow-hidden relative">
           {activeTab === 'dashboard' && <DashboardWorkspace />}
           {activeTab === 'ai-chat' && (
             <div className="flex-1 p-6 overflow-hidden bg-[#f8f9ff] dark:bg-[#0b1c30] h-full flex flex-col">
               <AIChat
-                repoOwner="sentryguard-ai"
+                repoOwner={session?.user?.user_metadata?.user_name || 'sentryguard-ai'}
                 repoName={currentRepo}
                 currentBranch={currentBranch}
               />
@@ -130,13 +137,22 @@ export default function App() {
           )}
           {activeTab === 'repo-select' && (
             <RepoSelectWorkspace
+              githubReady={githubReady}
+              session={session}
               onSelectRepo={(repo) => {
                 setCurrentRepo(repo);
                 setActiveTab('dashboard');
               }}
+              onRequestAuth={() => setIsAuthOpen(true)}
             />
           )}
-          {activeTab === 'github-integration' && <GitHubIntegrationWorkspace />}
+          {activeTab === 'github-integration' && (
+            <GitHubIntegrationWorkspace
+              githubReady={githubReady}
+              session={session}
+              onRequestAuth={() => setIsAuthOpen(true)}
+            />
+          )}
           {activeTab === 'boilerplate' && <BoilerplateWorkspace />}
           {activeTab === 'code-review' && <CodeReviewWorkspace />}
           {activeTab === 'pr-review' && <PRReviewWorkspace />}
@@ -159,7 +175,6 @@ export default function App() {
         </main>
       </div>
 
-      {/* Global Command Palette Dialog */}
       <CommandPalette
         isOpen={isCommandPaletteOpen}
         onClose={() => setIsCommandPaletteOpen(false)}
@@ -169,7 +184,6 @@ export default function App() {
         }}
       />
 
-      {/* Authentication Modal */}
       {isAuthOpen && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-in fade-in duration-100">
           <div className="relative w-full max-w-md">
