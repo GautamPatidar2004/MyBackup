@@ -175,15 +175,15 @@ serve(async (req) => {
     }
 
     if (action === 'init-workspace') {
-      const { pullNumber } = body;
-      if (!owner || !repo || !pullNumber) {
-        return new Response(JSON.stringify({ error: 'Missing owner, repo, or pullNumber' }), {
+      const { pullNumber, branch } = body;
+      if (!owner || !repo) {
+        return new Response(JSON.stringify({ error: 'Missing owner or repo parameter' }), {
           headers: { ...corsHeaders, 'Content-Type': 'application/json' },
           status: 400,
         });
       }
       
-      const workspaceId = `${owner}_${repo}_pr_${pullNumber}`;
+      const workspaceId = pullNumber ? `${owner}_${repo}_pr_${pullNumber}` : `${owner}_${repo}_${branch || 'main'}`;
       const tempBase = Deno.env.get("TEMP") || Deno.env.get("TMP") || "/tmp";
       const workspaceDir = `${tempBase.replace(/\\/g, '/')}/sentryguard_repos/${workspaceId}`;
       
@@ -203,42 +203,37 @@ serve(async (req) => {
       
       if (needsClone) {
         const cloneCmd = new Deno.Command("git", {
-          args: ["clone", "--no-checkout", `https://x-access-token:${githubAccessToken}@github.com/${owner}/${repo}.git`, workspaceDir]
+          args: ["clone", `https://x-access-token:${githubAccessToken}@github.com/${owner}/${repo}.git`, workspaceDir]
         });
         const cloneRes = await cloneCmd.output();
         if (!cloneRes.success) {
-          // Cleanup failed clone to avoid corrupt state
           try { await Deno.remove(workspaceDir, { recursive: true }); } catch (e) {}
           return new Response(JSON.stringify({ error: 'Git clone failed', details: new TextDecoder().decode(cloneRes.stderr) }), { status: 500, headers: corsHeaders });
         }
       }
       
-      // Always fetch latest to ensure it's up to date
-      const fetchCmd = new Deno.Command("git", {
-        args: ["fetch", "-f", "origin", `pull/${pullNumber}/head:pr-${pullNumber}`],
-        cwd: workspaceDir
-      });
-      const fetchRes = await fetchCmd.output();
-      if (!fetchRes.success) {
-        return new Response(JSON.stringify({ error: 'Git fetch failed', details: new TextDecoder().decode(fetchRes.stderr) }), { status: 500, headers: corsHeaders });
+      if (pullNumber) {
+        const fetchCmd = new Deno.Command("git", {
+          args: ["fetch", "-f", "origin", `pull/${pullNumber}/head:pr-${pullNumber}`],
+          cwd: workspaceDir
+        });
+        await fetchCmd.output();
+
+        const checkoutCmd = new Deno.Command("git", {
+          args: ["checkout", "-f", `pr-${pullNumber}`],
+          cwd: workspaceDir
+        });
+        await checkoutCmd.output();
       }
 
-      const checkoutCmd = new Deno.Command("git", {
-        args: ["checkout", "-f", `pr-${pullNumber}`],
-        cwd: workspaceDir
-      });
-      const checkoutRes = await checkoutCmd.output();
-      if (!checkoutRes.success) {
-        return new Response(JSON.stringify({ error: 'Git checkout failed', details: new TextDecoder().decode(checkoutRes.stderr) }), { status: 500, headers: corsHeaders });
-      }
-
-      return new Response(JSON.stringify({ success: true, message: 'Workspace created' }), { status: 200, headers: corsHeaders });
+      return new Response(JSON.stringify({ success: true, message: 'Workspace ready' }), { status: 200, headers: corsHeaders });
     }
 
     if (action === 'search-repo') {
-      const { pullNumber, query } = body;
+      const { pullNumber, branch, query } = body;
       const tempBase = Deno.env.get("TEMP") || Deno.env.get("TMP") || "/tmp";
-      const workspaceDir = `${tempBase.replace(/\\/g, '/')}/sentryguard_repos/${owner}_${repo}_pr_${pullNumber}`;
+      const workspaceId = pullNumber ? `${owner}_${repo}_pr_${pullNumber}` : `${owner}_${repo}_${branch || 'main'}`;
+      const workspaceDir = `${tempBase.replace(/\\/g, '/')}/sentryguard_repos/${workspaceId}`;
       
       const grepCmd = new Deno.Command("git", {
         args: ["grep", "-i", "-l", query],
@@ -256,9 +251,9 @@ serve(async (req) => {
     }
 
     if (action === 'get-file') {
-      const { pullNumber, path: filePath } = body;
-      if (!owner || !repo || !pullNumber || !filePath) {
-        return new Response(JSON.stringify({ error: 'Missing owner, repo, pullNumber, or path' }), { status: 400, headers: corsHeaders });
+      const { pullNumber, branch, path: filePath } = body;
+      if (!owner || !repo || !filePath) {
+        return new Response(JSON.stringify({ error: 'Missing owner, repo, or path parameter' }), { status: 400, headers: corsHeaders });
       }
 
       if (filePath.includes('..') || filePath.startsWith('/')) {
@@ -266,7 +261,8 @@ serve(async (req) => {
       }
 
       const tempBase = Deno.env.get("TEMP") || Deno.env.get("TMP") || "/tmp";
-      const workspaceDir = `${tempBase.replace(/\\/g, '/')}/sentryguard_repos/${owner}_${repo}_pr_${pullNumber}`;
+      const workspaceId = pullNumber ? `${owner}_${repo}_pr_${pullNumber}` : `${owner}_${repo}_${branch || 'main'}`;
+      const workspaceDir = `${tempBase.replace(/\\/g, '/')}/sentryguard_repos/${workspaceId}`;
       const fullPath = `${workspaceDir}/${filePath}`;
 
       try {
@@ -284,13 +280,14 @@ serve(async (req) => {
     }
 
     if (action === 'get-tree') {
-      const { pullNumber } = body;
-      if (!owner || !repo || !pullNumber) {
-        return new Response(JSON.stringify({ error: 'Missing owner, repo or pullNumber' }), { status: 400, headers: corsHeaders });
+      const { pullNumber, branch } = body;
+      if (!owner || !repo) {
+        return new Response(JSON.stringify({ error: 'Missing owner or repo parameter' }), { status: 400, headers: corsHeaders });
       }
 
       const tempBase = Deno.env.get("TEMP") || Deno.env.get("TMP") || "/tmp";
-      const workspaceDir = `${tempBase.replace(/\\/g, '/')}/sentryguard_repos/${owner}_${repo}_pr_${pullNumber}`;
+      const workspaceId = pullNumber ? `${owner}_${repo}_pr_${pullNumber}` : `${owner}_${repo}_${branch || 'main'}`;
+      const workspaceDir = `${tempBase.replace(/\\/g, '/')}/sentryguard_repos/${workspaceId}`;
       const lsCmd = new Deno.Command("git", {
         args: ["ls-tree", "-r", "--name-only", "HEAD"],
         cwd: workspaceDir

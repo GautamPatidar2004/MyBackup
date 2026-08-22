@@ -70,10 +70,10 @@ export const backendApi = {
       return data?.data || [];
     },
 
-    async getTree(owner: string, repo: string, pullNumber: number): Promise<string[]> {
+    async getTree(owner: string, repo: string, pullNumber?: number, branch?: string): Promise<string[]> {
       const { data, error } = await supabase.functions.invoke('github-integration', {
         method: 'POST',
-        body: { action: 'get-tree', owner, repo, pullNumber }
+        body: { action: 'get-tree', owner, repo, pullNumber, branch }
       });
 
       if (error) throw error;
@@ -81,30 +81,30 @@ export const backendApi = {
       return data?.data || [];
     },
 
-    async getFile(owner: string, repo: string, pullNumber: number, path: string): Promise<string | null> {
+    async getFile(owner: string, repo: string, path: string, pullNumber?: number, branch?: string): Promise<string | null> {
       const { data, error } = await supabase.functions.invoke('github-integration', {
         method: 'POST',
-        body: { action: 'get-file', owner, repo, pullNumber, path }
+        body: { action: 'get-file', owner, repo, path, pullNumber, branch }
       });
 
       if (error) throw error;
       return data?.data ?? null;
     },
 
-    async searchRepo(owner: string, repo: string, pullNumber: number, query: string): Promise<string[]> {
+    async searchRepo(owner: string, repo: string, query: string, pullNumber?: number, branch?: string): Promise<string[]> {
       const { data, error } = await supabase.functions.invoke('github-integration', {
         method: 'POST',
-        body: { action: 'search-repo', owner, repo, pullNumber, query }
+        body: { action: 'search-repo', owner, repo, query, pullNumber, branch }
       });
 
       if (error) throw error;
       return data?.data || [];
     },
 
-    async initWorkspace(owner: string, repo: string, pullNumber: number): Promise<boolean> {
+    async initWorkspace(owner: string, repo: string, pullNumber?: number, branch?: string): Promise<boolean> {
       const { data, error } = await supabase.functions.invoke('github-integration', {
         method: 'POST',
-        body: { action: 'init-workspace', owner, repo, pullNumber }
+        body: { action: 'init-workspace', owner, repo, pullNumber, branch }
       });
 
       if (error) throw error;
@@ -204,7 +204,7 @@ export const backendApi = {
         body: {
           prompt: params.prompt,
           schema: params.schema || null,
-          preferredProvider: params.preferredProvider,
+          preferredProvider: params.preferredProvider || 'ollama',
           testMode: params.testMode
         }
       });

@@ -22,6 +22,8 @@ import { DocsGeneratorWorkspace } from './components/workspaces/DocsGeneratorWor
 import { DeploymentsWorkspace } from './components/workspaces/DeploymentsWorkspace';
 import { SettingsWorkspace } from './components/workspaces/SettingsWorkspace';
 
+import AIChat from './components/AIChat';
+
 export default function App() {
   const [session, setSession] = useState<Session | null>(null);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
@@ -117,6 +119,15 @@ export default function App() {
         {/* Dynamic Workspace Container */}
         <main className="flex-1 flex overflow-hidden relative">
           {activeTab === 'dashboard' && <DashboardWorkspace />}
+          {activeTab === 'ai-chat' && (
+            <div className="flex-1 p-6 overflow-hidden bg-[#f8f9ff] dark:bg-[#0b1c30] h-full flex flex-col">
+              <AIChat
+                repoOwner="sentryguard-ai"
+                repoName={currentRepo}
+                currentBranch={currentBranch}
+              />
+            </div>
+          )}
           {activeTab === 'repo-select' && (
             <RepoSelectWorkspace
               onSelectRepo={(repo) => {

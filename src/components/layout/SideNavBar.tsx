@@ -2,6 +2,7 @@ import React from 'react';
 
 export type WorkspaceTab =
   | 'dashboard'
+  | 'ai-chat'
   | 'repo-select'
   | 'github-integration'
   | 'boilerplate'
@@ -36,6 +37,7 @@ export const SideNavBar: React.FC<SideNavBarProps> = ({
 }) => {
   const navItems = [
     { id: 'dashboard' as WorkspaceTab, label: 'Developer IDE', icon: 'code', badge: null },
+    { id: 'ai-chat' as WorkspaceTab, label: 'AI Repository Copilot', icon: 'psychology', badge: 'Ollama', badgeColor: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300' },
     { id: 'repo-select' as WorkspaceTab, label: 'Repositories', icon: 'folder', badge: '5' },
     { id: 'boilerplate' as WorkspaceTab, label: 'Boilerplate', icon: 'rocket_launch', badge: 'AI' },
     { id: 'code-review' as WorkspaceTab, label: 'Code Review', icon: 'rate_review', badge: criticalCount > 0 ? `${criticalCount} alert` : null, badgeColor: 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300' },

@@ -525,8 +525,10 @@ export const PRReviewWorkspace: React.FC = () => {
                 prNumber={selectedPr.id}
                 prTitle={selectedPr.title}
                 diffContext={prDiffFiles.map(f => `${f.filePath} (+${f.additions}, -${f.deletions})`).join(', ')}
-                repoOwner="ecommerce-platform"
+                repoOwner="sentryguard-ai"
                 repoName="ecommerce-platform"
+                currentBranch={selectedPr.branch}
+                onClose={() => setIsAiChatOpen(false)}
               />
             </div>
           )}
