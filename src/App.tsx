@@ -25,6 +25,7 @@ import { supabase, isSupabaseConfigured, configuredUrl } from './supabase/client
 import type { Session } from '@supabase/supabase-js';
 import type { Repository, Review, Settings as SettingsType } from './types';
 import Auth from './components/Auth';
+import AIChat from './components/AIChat';
 
 interface GithubRepo {
   github_repo_id: number;
@@ -98,6 +99,7 @@ export default function App() {
   const [prDiffMetadata, setPrDiffMetadata] = useState<DiffMetadata | null>(null);
   const [prDiffLoading, setPrDiffLoading] = useState(false);
   const [prDiffError, setPrDiffError] = useState<string | null>(null);
+  const [prActiveTab, setPrActiveTab] = useState<'diff' | 'chat'>('diff');
 
   // Settings State
   const [settings, setSettings] = useState<SettingsType>({
@@ -461,6 +463,7 @@ export default function App() {
     if (!selectedDbRepo) return;
     
     setViewingPr(pr);
+    setPrActiveTab('diff');
     setPrDiffLoading(true);
     setPrDiffError(null);
     setPrDiffFiles([]);
@@ -918,50 +921,84 @@ export default function App() {
                       </button>
                       <div>
                         <h3 className="text-lg font-bold text-slate-900">
-                          PR #{viewingPr.number} Diff Findings
+                          PR #{viewingPr.number}
                         </h3>
                         <p className="text-xs text-slate-500">{viewingPr.title}</p>
                       </div>
                     </div>
 
+                    {prActiveTab === 'diff' && (
+                      <button
+                        onClick={handleConfirmReview}
+                        className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-4 py-2.5 rounded-lg shadow-sm transition-colors flex items-center gap-2 disabled:opacity-50"
+                        disabled={prDiffLoading || reviewLoading}
+                      >
+                        {reviewLoading ? (
+                          <>
+                            <RefreshCw className="h-4 w-4 animate-spin" />
+                            Analyzing Diff...
+                          </>
+                        ) : (
+                          <>
+                            <CheckCircle2 className="h-4 w-4" />
+                            Confirm and Start Review
+                          </>
+                        )}
+                      </button>
+                    )}
+                  </div>
+
+                  {/* Tabs */}
+                  <div className="flex border-b border-slate-200">
                     <button
-                      onClick={handleConfirmReview}
-                      className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-4 py-2.5 rounded-lg shadow-sm transition-colors flex items-center gap-2 disabled:opacity-50"
-                      disabled={prDiffLoading || reviewLoading}
+                      onClick={() => setPrActiveTab('diff')}
+                      className={`px-4 py-3 font-semibold text-sm transition-colors ${
+                        prActiveTab === 'diff' ? 'border-b-2 border-indigo-600 text-indigo-700' : 'text-slate-500 hover:text-slate-800'
+                      }`}
                     >
-                      {reviewLoading ? (
-                        <>
-                          <RefreshCw className="h-4 w-4 animate-spin" />
-                          Analyzing Diff...
-                        </>
-                      ) : (
-                        <>
-                          <CheckCircle2 className="h-4 w-4" />
-                          Confirm and Start Review
-                        </>
-                      )}
+                      Diff Findings
+                    </button>
+                    <button
+                      onClick={() => setPrActiveTab('chat')}
+                      className={`px-4 py-3 font-semibold text-sm transition-colors ${
+                        prActiveTab === 'chat' ? 'border-b-2 border-indigo-600 text-indigo-700' : 'text-slate-500 hover:text-slate-800'
+                      }`}
+                    >
+                      AI Chat
                     </button>
                   </div>
 
-                  {prDiffLoading ? (
-                    <div className="bg-white p-12 border border-slate-200 rounded-xl text-center space-y-3">
-                      <RefreshCw className="h-10 w-10 animate-spin mx-auto text-indigo-600" />
-                      <p className="text-sm font-bold text-slate-700">Extracting PR Diff...</p>
-                      <p className="text-xs text-slate-500">Querying patch files and parsing lines server-side.</p>
-                    </div>
-                  ) : prDiffError ? (
-                    <div className="bg-white p-12 border border-slate-200 rounded-xl text-center">
-                      <AlertCircle className="h-12 w-12 text-rose-500 mx-auto mb-3" />
-                      <p className="text-base font-bold text-rose-700">Diff Extraction Failed</p>
-                      <p className="text-xs text-slate-500 mt-1">{prDiffError}</p>
-                      <button
-                        onClick={() => handleSelectPR(viewingPr)}
-                        className="mt-4 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-3 py-2 rounded-lg"
-                      >
-                        Retry Fetch
-                      </button>
-                    </div>
-                  ) : (
+                  {prActiveTab === 'chat' && (
+                    <AIChat
+                      prNumber={viewingPr.number}
+                      prTitle={viewingPr.title}
+                      diffContext={prDiffFiles.map(f => `${f.filePath} (+${f.additions}, -${f.deletions})`).join('\n')}
+                      repoOwner={selectedDbRepo.owner}
+                      repoName={selectedDbRepo.name}
+                    />
+                  )}
+
+                  {prActiveTab === 'diff' && (
+                    <>
+                      {prDiffLoading ? (
+                        <div className="bg-white p-12 border border-slate-200 rounded-xl text-center space-y-3">
+                          <RefreshCw className="h-10 w-10 animate-spin mx-auto text-indigo-600" />
+                          <p className="text-sm font-bold text-slate-700">Extracting PR Diff...</p>
+                          <p className="text-xs text-slate-500">Querying patch files and parsing lines server-side.</p>
+                        </div>
+                      ) : prDiffError ? (
+                        <div className="bg-white p-12 border border-slate-200 rounded-xl text-center">
+                          <AlertCircle className="h-12 w-12 text-rose-500 mx-auto mb-3" />
+                          <p className="text-base font-bold text-rose-700">Diff Extraction Failed</p>
+                          <p className="text-xs text-slate-500 mt-1">{prDiffError}</p>
+                          <button
+                            onClick={() => handleSelectPR(viewingPr)}
+                            className="mt-4 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-3 py-2 rounded-lg"
+                          >
+                            Retry Fetch
+                          </button>
+                        </div>
+                      ) : (
                     <div className="space-y-6">
                       {/* Diff Metadata Bar */}
                       {prDiffMetadata && (
@@ -1015,6 +1052,8 @@ export default function App() {
                         ))}
                       </div>
                     </div>
+                  )}
+                  </>
                   )}
                 </div>
               ) : selectedDbRepo ? (
