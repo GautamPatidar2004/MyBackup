@@ -13,7 +13,7 @@ interface AIProvider {
 // 1. Gemini Provider Implementation
 class GeminiProvider implements AIProvider {
   name = 'gemini';
-  
+
   async call(prompt: string, schema: string[] | null, signal: AbortSignal): Promise<string> {
     const apiKey = Deno.env.get('GEMINI_API_KEY');
     if (!apiKey) {
@@ -28,8 +28,8 @@ class GeminiProvider implements AIProvider {
       }
     };
 
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`,
+    const requestUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent`; const response = await fetch(
+      `${requestUrl}?key=${apiKey}`,
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -38,8 +38,19 @@ class GeminiProvider implements AIProvider {
       }
     );
 
+    // Logging only requested non-sensitive values
+    console.log(`[Gemini-Request] URL: ${requestUrl}`);
+    console.log(`[Gemini-Request] Method: POST`);
+    console.log(`[Gemini-Request] Model Name: gemini-2.5-flash`);
+    console.log(`[Gemini-Request] HTTP Status: ${response.status}`);
+
     if (!response.ok) {
-      throw new Error(`Gemini API returned status ${response.status}`);
+      let errorBody = '';
+      try {
+        errorBody = await response.text();
+      } catch (_) { }
+      console.log(`[Gemini-Request] Gemini response error body: ${errorBody}`);
+      throw new Error(`Gemini API returned status ${response.status}. Body: ${errorBody}`);
     }
 
     const result = await response.json();
@@ -70,7 +81,7 @@ class GroqProvider implements AIProvider {
       temperature: 0.1
     };
 
-    const response = await fetch('https://api.groq.com/openapi/v1/chat/completions', {
+    const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -140,6 +151,7 @@ serve(async (req) => {
 
   try {
     const { prompt, schema, testMode } = await req.json();
+    const supabaseUrl = Deno.env.get('SUPABASE_URL') || '';
 
     if (!prompt) {
       return new Response(JSON.stringify({ error: 'Missing prompt parameter' }), {
@@ -154,7 +166,7 @@ serve(async (req) => {
       new OllamaProvider()
     ];
 
-    let lastError = 'No providers attempted';
+    let lastError = 'No configured AI providers are available (Gemini/Groq keys are missing)';
 
     for (const provider of providers) {
       // Handle test failures
@@ -173,6 +185,13 @@ serve(async (req) => {
         lastError = 'GROQ_API_KEY is not configured';
         continue;
       }
+      if (provider.name === 'ollama' && !testMode) {
+        const hasOllamaUrl = !!Deno.env.get('OLLAMA_API_URL');
+        if (!hasOllamaUrl) {
+          // Ollama is optional: skip silently
+          continue;
+        }
+      }
 
       // Implement timeout AbortController (8-second timeout per provider)
       const controller = new AbortController();
@@ -180,7 +199,7 @@ serve(async (req) => {
 
       try {
         console.log(`[AI-Router] Requesting provider: ${provider.name}`);
-        
+
         let rawResponseText = '';
         if (testMode) {
           // If we are in testMode, simulate a successful provider response to test the routing
@@ -224,6 +243,17 @@ serve(async (req) => {
           errorMsg = 'Request timed out';
         }
         console.warn(`[AI-Router] Provider ${provider.name} failed: ${errorMsg}`);
+
+        if (provider.name === 'gemini') {
+          return new Response(JSON.stringify({
+            provider: 'gemini',
+            success: false,
+            error: `Gemini provider failed: ${errorMsg}`
+          }), {
+            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+            status: 500,
+          });
+        }
         lastError = errorMsg;
       }
     }

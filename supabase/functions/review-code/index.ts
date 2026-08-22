@@ -334,7 +334,12 @@ ${comment.message}`;
       });
 
       if (!routerResponse.ok) {
-        throw new Error(`AI Router returned status ${routerResponse.status}`);
+        let errMsg = `AI Router returned status ${routerResponse.status}`;
+        try {
+          const errData = await routerResponse.json();
+          if (errData.error) errMsg = errData.error;
+        } catch (_) {}
+        throw new Error(errMsg);
       }
 
       const routerResult = await routerResponse.json();
