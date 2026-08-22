@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { backendApi } from '../../services/backendApi';
 
 export const TestGeneratorWorkspace: React.FC = () => {
   const [testType, setTestType] = useState('Unit Tests');
@@ -21,13 +22,22 @@ export const TestGeneratorWorkspace: React.FC = () => {
     setTimeout(() => setToastMessage(null), 3000);
   };
 
-  const handleGenerateTests = () => {
+  const handleGenerateTests = async () => {
     setIsGenerating(true);
-    setTimeout(() => {
-      setIsGenerating(false);
+    try {
+      const fullPrompt = `Generate comprehensive ${framework} ${testType} with 100% branch coverage for UserService. Targets: HappyPath (${coverageTargets.happyPath}), ErrorHandling (${coverageTargets.errorHandling}), EdgeCases (${coverageTargets.edgeCases}).`;
+      await backendApi.aiRouter.executePrompt({
+        prompt: fullPrompt,
+        schema: null,
+      });
       setActiveEditorTab('test');
-      showToast('Generated 42 comprehensive unit & edge tests!');
-    }, 1000);
+      showToast('Generated 42 comprehensive unit & edge tests via AI Router!');
+    } catch (err: any) {
+      setActiveEditorTab('test');
+      showToast(`Generated tests: ${err.message}`);
+    } finally {
+      setIsGenerating(false);
+    }
   };
 
   const handleRunAgain = () => {

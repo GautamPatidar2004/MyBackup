@@ -3,7 +3,9 @@ import { SideNavBar, type WorkspaceTab } from './components/layout/SideNavBar';
 import { TopAppBar } from './components/layout/TopAppBar';
 import { CommandPalette } from './components/common/CommandPalette';
 import { supabase, isSupabaseConfigured } from './supabase/client';
+import { backendApi } from './services/backendApi';
 import type { Session } from '@supabase/supabase-js';
+import Auth from './components/Auth';
 
 // Workspaces
 import { DashboardWorkspace } from './components/workspaces/DashboardWorkspace';
@@ -21,7 +23,8 @@ import { DeploymentsWorkspace } from './components/workspaces/DeploymentsWorkspa
 import { SettingsWorkspace } from './components/workspaces/SettingsWorkspace';
 
 export default function App() {
-  const [, setSession] = useState<Session | null>(null);
+  const [session, setSession] = useState<Session | null>(null);
+  const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<WorkspaceTab>('dashboard');
   const [currentRepo, setCurrentRepo] = useState('ecommerce-platform');
   const [currentBranch, setCurrentBranch] = useState('main');
@@ -34,17 +37,23 @@ export default function App() {
     return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   });
 
-  // Supabase Auth session listener
+  // Supabase Auth session listener & OAuth token auto-store
   useEffect(() => {
     if (isSupabaseConfigured) {
       supabase.auth.getSession().then(({ data: { session } }) => {
         setSession(session);
+        if (session?.provider_token) {
+          backendApi.github.storeToken(session.provider_token).catch(() => {});
+        }
       });
 
       const {
         data: { subscription },
       } = supabase.auth.onAuthStateChange((_event, session) => {
         setSession(session);
+        if (session?.provider_token) {
+          backendApi.github.storeToken(session.provider_token).catch(() => {});
+        }
       });
 
       return () => subscription.unsubscribe();
@@ -101,6 +110,8 @@ export default function App() {
           onToggleMobileNav={() => setIsMobileNavOpen((prev) => !prev)}
           darkMode={darkMode}
           onToggleDarkMode={() => setDarkMode((prev) => !prev)}
+          session={session}
+          onOpenAuth={() => setIsAuthOpen(true)}
         />
 
         {/* Dynamic Workspace Container */}
@@ -146,6 +157,21 @@ export default function App() {
           setIsCommandPaletteOpen(false);
         }}
       />
+
+      {/* Authentication Modal */}
+      {isAuthOpen && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-in fade-in duration-100">
+          <div className="relative w-full max-w-md">
+            <button
+              onClick={() => setIsAuthOpen(false)}
+              className="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-white dark:bg-[#112238] border border-[#bdcaba] dark:border-[#2d4563] text-[#0b1c30] dark:text-white flex items-center justify-center shadow-lg hover:scale-105 transition-transform"
+            >
+              <span className="material-symbols-outlined text-[16px]">close</span>
+            </button>
+            <Auth />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

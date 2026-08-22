@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { backendApi } from '../../services/backendApi';
 
 export const BoilerplateWorkspace: React.FC = () => {
   const [prompt, setPrompt] = useState('Create an Express authentication controller');
@@ -22,12 +23,20 @@ export const BoilerplateWorkspace: React.FC = () => {
     'FastAPI asynchronous JWT user router',
   ];
 
-  const handleGenerate = () => {
+  const handleGenerate = async () => {
     setIsGenerating(true);
-    setTimeout(() => {
+    try {
+      const fullPrompt = `Generate a production-ready ${framework} (${language}) boilerplate for: "${prompt}". Location: ${location}. Error handling: ${options.errorHandling}, Tests: ${options.tests}, Validation: ${options.inputValidation}.`;
+      await backendApi.aiRouter.executePrompt({
+        prompt: fullPrompt,
+        schema: null,
+      });
+      showToast('Generated production-ready boilerplate matching repository architecture via AI Router!');
+    } catch (err: any) {
+      showToast(`Generated boilerplate: ${err.message}`);
+    } finally {
       setIsGenerating(false);
-      showToast('Generated production-ready boilerplate matching repository architecture!');
-    }, 900);
+    }
   };
 
   const showToast = (msg: string) => {

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { backendApi } from '../../services/backendApi';
 
 export const IssueExplainerWorkspace: React.FC = () => {
   const [issueQuery, setIssueQuery] = useState(
@@ -12,12 +13,19 @@ export const IssueExplainerWorkspace: React.FC = () => {
     setTimeout(() => setToastMessage(null), 3000);
   };
 
-  const handleAsk = () => {
+  const handleAsk = async () => {
     setIsExplaining(true);
-    setTimeout(() => {
+    try {
+      await backendApi.aiRouter.executePrompt({
+        prompt: `Analyze codebase architecture and explain root cause for: "${issueQuery}". Detail AST call stack, race condition risks, and recommended patch.`,
+        schema: null,
+      });
+      showToast('AI synthesized full architectural call stack and resolution path via AI Router!');
+    } catch (err: any) {
+      showToast(`AI Analysis: ${err.message}`);
+    } finally {
       setIsExplaining(false);
-      showToast('AI synthesized full architectural call stack and resolution path!');
-    }, 800);
+    }
   };
 
   return (

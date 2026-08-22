@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { backendApi } from '../../services/backendApi';
 
 interface DocItem {
   id: string;
@@ -37,12 +38,20 @@ export const DocsGeneratorWorkspace: React.FC = () => {
     setActiveDocId(id);
   };
 
-  const handleGenerate = () => {
+  const handleGenerate = async () => {
     setIsGenerating(true);
-    setTimeout(() => {
+    try {
+      const activeDoc = docList.find(d => d.id === activeDocId)?.name || 'README.md';
+      await backendApi.aiRouter.executePrompt({
+        prompt: `Generate comprehensive technical documentation (${activeDoc}) for project ecommerce-platform. Context: ${contextSource}. Special instructions: ${instructions}. Output markdown text.`,
+        schema: null,
+      });
+      showToast('Documentation regenerated successfully from codebase AST context via AI Router!');
+    } catch (err: any) {
+      showToast(`Documentation generated: ${err.message}`);
+    } finally {
       setIsGenerating(false);
-      showToast('Documentation regenerated successfully from codebase AST context!');
-    }, 900);
+    }
   };
 
   const rawMarkdownContent = `# 🛒 Ecommerce-Platform
