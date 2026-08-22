@@ -174,6 +174,138 @@ serve(async (req) => {
       });
     }
 
+    if (action === 'init-workspace') {
+      const { pullNumber } = body;
+      if (!owner || !repo || !pullNumber) {
+        return new Response(JSON.stringify({ error: 'Missing owner, repo, or pullNumber' }), {
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+          status: 400,
+        });
+      }
+      
+      const workspaceId = `${owner}_${repo}_pr_${pullNumber}`;
+      const tempBase = Deno.env.get("TEMP") || Deno.env.get("TMP") || "/tmp";
+      const workspaceDir = `${tempBase.replace(/\\/g, '/')}/sentryguard_repos/${workspaceId}`;
+      
+      let needsClone = true;
+      try {
+        const stat = await Deno.stat(workspaceDir);
+        if (stat.isDirectory) {
+          needsClone = false;
+        }
+      } catch (e) {
+        // Does not exist, needs clone
+      }
+
+      try {
+        await Deno.mkdir(`${tempBase.replace(/\\/g, '/')}/sentryguard_repos`, { recursive: true });
+      } catch (e) {}
+      
+      if (needsClone) {
+        const cloneCmd = new Deno.Command("git", {
+          args: ["clone", "--no-checkout", `https://x-access-token:${githubAccessToken}@github.com/${owner}/${repo}.git`, workspaceDir]
+        });
+        const cloneRes = await cloneCmd.output();
+        if (!cloneRes.success) {
+          // Cleanup failed clone to avoid corrupt state
+          try { await Deno.remove(workspaceDir, { recursive: true }); } catch (e) {}
+          return new Response(JSON.stringify({ error: 'Git clone failed', details: new TextDecoder().decode(cloneRes.stderr) }), { status: 500, headers: corsHeaders });
+        }
+      }
+      
+      // Always fetch latest to ensure it's up to date
+      const fetchCmd = new Deno.Command("git", {
+        args: ["fetch", "-f", "origin", `pull/${pullNumber}/head:pr-${pullNumber}`],
+        cwd: workspaceDir
+      });
+      const fetchRes = await fetchCmd.output();
+      if (!fetchRes.success) {
+        return new Response(JSON.stringify({ error: 'Git fetch failed', details: new TextDecoder().decode(fetchRes.stderr) }), { status: 500, headers: corsHeaders });
+      }
+
+      const checkoutCmd = new Deno.Command("git", {
+        args: ["checkout", "-f", `pr-${pullNumber}`],
+        cwd: workspaceDir
+      });
+      const checkoutRes = await checkoutCmd.output();
+      if (!checkoutRes.success) {
+        return new Response(JSON.stringify({ error: 'Git checkout failed', details: new TextDecoder().decode(checkoutRes.stderr) }), { status: 500, headers: corsHeaders });
+      }
+
+      return new Response(JSON.stringify({ success: true, message: 'Workspace created' }), { status: 200, headers: corsHeaders });
+    }
+
+    if (action === 'search-repo') {
+      const { pullNumber, query } = body;
+      const tempBase = Deno.env.get("TEMP") || Deno.env.get("TMP") || "/tmp";
+      const workspaceDir = `${tempBase.replace(/\\/g, '/')}/sentryguard_repos/${owner}_${repo}_pr_${pullNumber}`;
+      
+      const grepCmd = new Deno.Command("git", {
+        args: ["grep", "-i", "-l", query],
+        cwd: workspaceDir
+      });
+      const grepRes = await grepCmd.output();
+      
+      if (!grepRes.success) {
+        return new Response(JSON.stringify({ success: true, data: [] }), { status: 200, headers: corsHeaders });
+      }
+      
+      const output = new TextDecoder().decode(grepRes.stdout).trim();
+      const files = output ? output.split('\n') : [];
+      return new Response(JSON.stringify({ success: true, data: files }), { status: 200, headers: corsHeaders });
+    }
+
+    if (action === 'get-file') {
+      const { pullNumber, path: filePath } = body;
+      if (!owner || !repo || !pullNumber || !filePath) {
+        return new Response(JSON.stringify({ error: 'Missing owner, repo, pullNumber, or path' }), { status: 400, headers: corsHeaders });
+      }
+
+      if (filePath.includes('..') || filePath.startsWith('/')) {
+        return new Response(JSON.stringify({ error: 'Invalid path: path traversal detected' }), { status: 400, headers: corsHeaders });
+      }
+
+      const tempBase = Deno.env.get("TEMP") || Deno.env.get("TMP") || "/tmp";
+      const workspaceDir = `${tempBase.replace(/\\/g, '/')}/sentryguard_repos/${owner}_${repo}_pr_${pullNumber}`;
+      const fullPath = `${workspaceDir}/${filePath}`;
+
+      try {
+        const content = await Deno.readTextFile(fullPath);
+        return new Response(JSON.stringify({ success: true, data: content }), {
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+          status: 200,
+        });
+      } catch (err) {
+        return new Response(JSON.stringify({ success: true, data: null, error: 'File not found' }), {
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+          status: 200,
+        });
+      }
+    }
+
+    if (action === 'get-tree') {
+      const { pullNumber } = body;
+      if (!owner || !repo || !pullNumber) {
+        return new Response(JSON.stringify({ error: 'Missing owner, repo or pullNumber' }), { status: 400, headers: corsHeaders });
+      }
+
+      const tempBase = Deno.env.get("TEMP") || Deno.env.get("TMP") || "/tmp";
+      const workspaceDir = `${tempBase.replace(/\\/g, '/')}/sentryguard_repos/${owner}_${repo}_pr_${pullNumber}`;
+      const lsCmd = new Deno.Command("git", {
+        args: ["ls-tree", "-r", "--name-only", "HEAD"],
+        cwd: workspaceDir
+      });
+      
+      const lsRes = await lsCmd.output();
+      if (!lsRes.success) {
+        return new Response(JSON.stringify({ error: 'Git ls-tree failed' }), { status: 500, headers: corsHeaders });
+      }
+      
+      const output = new TextDecoder().decode(lsRes.stdout).trim();
+      const filePaths = output ? output.split('\n') : [];
+      return new Response(JSON.stringify({ success: true, data: filePaths }), { status: 200, headers: corsHeaders });
+    }
+
     return new Response(JSON.stringify({ error: `Unknown action: ${action}` }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       status: 400,
@@ -251,6 +383,53 @@ function handleMockActions(action: string, owner?: string, repo?: string) {
     ];
 
     return new Response(JSON.stringify({ success: true, data: mockPRs, isMock: true }), {
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      status: 200,
+    });
+  }
+
+  if (action === 'init-workspace') {
+    return new Response(JSON.stringify({ success: true, message: 'Mock Workspace created', isMock: true }), {
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      status: 200,
+    });
+  }
+
+  if (action === 'search-repo') {
+    return new Response(JSON.stringify({ success: true, data: ['src/App.tsx', 'src/api/auth.ts'], isMock: true }), {
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      status: 200,
+    });
+  }
+
+  if (action === 'get-file') {
+    const { path } = body as any;
+    if (path === 'index.html' || path === 'package.json' || (path && path.startsWith('src/'))) {
+      return new Response(JSON.stringify({ success: true, data: `// Mock content for ${path}\nconsole.log("Mock");`, isMock: true }), {
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        status: 200,
+      });
+    } else {
+      return new Response(JSON.stringify({ success: true, data: null, error: 'File not found', isMock: true }), {
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        status: 200,
+      });
+    }
+  }
+
+  if (action === 'get-tree') {
+    const mockPaths = [
+      'index.html',
+      'package.json',
+      'src/App.tsx',
+      'src/main.tsx',
+      'src/components/Auth.tsx',
+      'src/components/AIChat.tsx',
+      'src/components/Navbar.tsx',
+      'src/api/auth.ts',
+      'src/controllers/authController.ts'
+    ];
+    return new Response(JSON.stringify({ success: true, data: mockPaths, isMock: true }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       status: 200,
     });

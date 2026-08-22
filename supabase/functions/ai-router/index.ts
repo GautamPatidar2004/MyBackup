@@ -150,7 +150,8 @@ serve(async (req) => {
   }
 
   try {
-    const { prompt, schema, testMode } = await req.json();
+    const { prompt, schema, testMode, preferredProvider } = await req.json();
+
     const supabaseUrl = Deno.env.get('SUPABASE_URL') || '';
 
     if (!prompt) {
@@ -160,11 +161,18 @@ serve(async (req) => {
       });
     }
 
-    const providers: AIProvider[] = [
+    let providers: AIProvider[] = [
       new GeminiProvider(),
       new GroqProvider(),
       new OllamaProvider()
     ];
+
+    if (preferredProvider) {
+      const preferred = providers.find(p => p.name === preferredProvider);
+      if (preferred) {
+        providers = [preferred, ...providers.filter(p => p.name !== preferredProvider)];
+      }
+    }
 
     let lastError = 'No configured AI providers are available (Gemini/Groq keys are missing)';
 

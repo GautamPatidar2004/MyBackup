@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import { SideNavBar, type WorkspaceTab } from './components/layout/SideNavBar';
 import { TopAppBar } from './components/layout/TopAppBar';
 import { CommandPalette } from './components/common/CommandPalette';
+import { supabase, isSupabaseConfigured } from './supabase/client';
+import type { Session } from '@supabase/supabase-js';
 
 // Workspaces
 import { DashboardWorkspace } from './components/workspaces/DashboardWorkspace';
@@ -19,6 +21,7 @@ import { DeploymentsWorkspace } from './components/workspaces/DeploymentsWorkspa
 import { SettingsWorkspace } from './components/workspaces/SettingsWorkspace';
 
 export default function App() {
+  const [, setSession] = useState<Session | null>(null);
   const [activeTab, setActiveTab] = useState<WorkspaceTab>('dashboard');
   const [currentRepo, setCurrentRepo] = useState('ecommerce-platform');
   const [currentBranch, setCurrentBranch] = useState('main');
@@ -31,7 +34,24 @@ export default function App() {
     return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   });
 
-  // Sync dark class with document element
+  // Supabase Auth session listener
+  useEffect(() => {
+    if (isSupabaseConfigured) {
+      supabase.auth.getSession().then(({ data: { session } }) => {
+        setSession(session);
+      });
+
+      const {
+        data: { subscription },
+      } = supabase.auth.onAuthStateChange((_event, session) => {
+        setSession(session);
+      });
+
+      return () => subscription.unsubscribe();
+    }
+  }, []);
+
+  // Sync dark class with document element & localStorage
   useEffect(() => {
     if (darkMode) {
       document.documentElement.classList.add('dark');
